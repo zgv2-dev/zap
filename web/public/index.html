@@ -15,7 +15,7 @@
 <body>
 <header>
   <a class="brand" href="/"><svg viewBox="-6 -6 112 132" aria-hidden="true"><path d="M64 2 L12 70 H46 L34 118 L88 46 H54 Z" fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></svg><span>Світлограф</span></a>
-  <nav><a href="#schedule">Графік</a><a href="/support">Підтримка</a></nav>
+  <nav><a href="/support">Підтримка</a></nav>
 </header>
 <main class="home">
   <section class="hero">
@@ -27,43 +27,24 @@
       </div>
       <p class="version"><span id="android-version"></span>App Store і Google Play — незабаром.</p>
     </div>
-    <svg class="ring" id="ring" viewBox="0 0 400 400" role="img" aria-label="Графік на сьогодні"></svg>
+    <svg class="ring" id="ring" viewBox="0 0 400 400" role="img" aria-label="Приклад графіка на добу"></svg>
   </section>
 </main>
 
-<section class="find" id="schedule">
-  <div class="wrap">
-    <h2>Графік для вашої адреси</h2>
-    <div class="row">
-      <div>
-        <label class="search">
-          <span class="visually-hidden">Адреса</span>
-          <input id="q" type="search" placeholder="Вулиця та номер будинку, напр. Соборний 100" autocomplete="off" enterkeyhint="search">
-        </label>
-        <ul class="matches" id="matches"></ul>
-        <p class="queues-label">або оберіть чергу</p>
-        <div class="queues" id="queues" role="group" aria-label="Черга"></div>
-      </div>
-      <div id="result" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
 <div class="wrap">
-  <section class="features">
+  <section class="features" id="features">
     <div><b>Статус зараз</b><p>Чи є світло і до котрої години, з точністю до пів години.</p></div>
     <div><b>Віджети</b><p>На головному екрані та екрані блокування, з таймером до наступного перемикання.</p></div>
     <div><b>Сьогодні й завтра</b><p>Графік на завтра з’являється, щойно його опублікує обленерго.</p></div>
     <div><b>Без реєстрації</b><p>Ні реклами, ні аналітики. Адреса зберігається лише на вашому телефоні.</p></div>
   </section>
-  <p class="note">Дані з офіційних графіків на <a href="https://www.zoe.com.ua/outage/">zoe.com.ua</a>, оновлюються щохвилини. Графік може змінитися протягом дня, тож орієнтуйтеся на офіційні джерела. Світлограф — неофіційний застосунок, не пов’язаний з АТ «Запоріжжяобленерго».</p>
+  <p class="note">Застосунок бере графіки з офіційного сайту <a href="https://www.zoe.com.ua/outage/">zoe.com.ua</a>. Графік може змінитися протягом дня, тож орієнтуйтеся на офіційні джерела. Світлограф — неофіційний застосунок, не пов’язаний з АТ «Запоріжжяобленерго».</p>
 </div>
 <footer>
   <span>© 2026 Світлограф</span>
   <a href="/privacy">Політика конфіденційності</a>
   <a href="/terms">Умови використання</a>
   <a href="/support">Підтримка</a>
-  <a href="/developers">API</a>
   <a href="https://github.com/zgv2-dev/zap">GitHub</a>
 </footer>
 </body>
