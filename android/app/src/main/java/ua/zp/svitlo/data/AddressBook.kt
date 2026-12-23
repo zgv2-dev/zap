@@ -11,20 +11,32 @@ data class AddressMatch(val label: String, val queue: String) {
 }
 
 /**
- * Address → queue table from the Svitlograph API (https://svitlograph.zgv2.dev/api/v1/addresses), which mirrors zoe.com.ua's
- * "Дізнатися свою чергу" table (~13k rows): [street, house, queue, hours-not-switched-off].
- * Downloaded whenever it's needed and searched on the device, so the typed address never leaves the phone.
+ * Address → queue via zoe.com.ua's "Дізнатися свою чергу" Apps Script. One call returns the whole
+ * table (~13k rows, ~1 MB): [street, house, queue, hours-not-switched-off, emergency-queue].
+ * Downloaded fresh on every search and filtered on the device.
  */
 object AddressBook {
+    private const val SCRIPT =
+        "https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/callback?nocache_id=1"
     internal data class Row(val street: String, val house: String, val queue: String, val notOff: String)
 
     /** Always downloads a fresh table: it's only needed when the user searches. */
     private suspend fun load(): List<Row> = withContext(Dispatchers.Default) {
-        val body = Http.get("${Api.BASE}/v1/addresses")
-        Json.parseToJsonElement(body).jsonObject["rows"]!!.jsonArray.map { r ->
+        Json.parseToJsonElement(download()).jsonArray.map { r ->
             val a = r.jsonArray.map { it.jsonPrimitive.contentOrNull.orEmpty() }
             Row(a.getOrElse(0) { "" }, a.getOrElse(1) { "" }, a.getOrElse(2) { "" }, a.getOrElse(3) { "" })
         }
+    }
+
+    /** Replicates google.script.run.getData(); response is `)]}'` + [["op.exec",[0,"(json string)"]],...]. */
+    private suspend fun download(): String {
+        val body = Http.postForm(
+            SCRIPT,
+            mapOf("request" to """["getData","[]",null,[0],null,null,1,0]"""),
+            mapOf("X-Same-Domain" to "1"),
+        )
+        val outer = Json.parseToJsonElement(body.substringAfter('\n')).jsonArray
+        return outer[0].jsonArray[1].jsonArray[1].jsonPrimitive.content
     }
 
     /** Whole table for autocomplete; kept in memory only by the caller (no disk cache). */

@@ -17,15 +17,27 @@ struct AddressMatch: Identifiable, Hashable, Sendable {
     var notSwitchedOff: Bool { queue.isEmpty }
 }
 
-/// Address → черга table from the ZAP API (`GET /api/v1/addresses`), which mirrors zoe.com.ua's
-/// "Дізнатися свою чергу" table (~13k rows): [street, house, queue, hours-not-switched-off].
-/// Downloaded each time the app opens, kept in memory only, and searched on the device,
-/// so the typed address never leaves the phone.
+/// Address → черга via zoe.com.ua's "Дізнатися свою чергу" Apps Script. One call returns the whole
+/// table (~13k rows, ~1 MB): [street, house, queue, hours-not-switched-off, emergency-queue].
+/// Downloaded fresh each time the app opens, kept in memory only, and searched on the device.
 enum AddressBook {
+    private static let script = URL(string:
+        "https://script.google.com/macros/s/AKfycbwFgBo9W8JL_7FqghJ1hDiE-Fyxzs4GZJAq2xhTseOiv5ZnkusMKj0_g9R0DJKko19r/callback?nocache_id=1"
+    )!
+
+    /// Replicates google.script.run.getData(); the response is `)]}'` + [["op.exec",[0,"(json string)"]],...].
     static func load() async throws -> [AddressRow] {
-        let body = try await Http.get(Api.base.appending(path: "addresses"))
-        guard let root = try JSONSerialization.jsonObject(with: Data(body.utf8)) as? [String: Any],
-              let table = root["rows"] as? [Any]
+        let body = try await Http.postForm(
+            script,
+            form: ["request": #"["getData","[]",null,[0],null,null,1,0]"#],
+            headers: ["X-Same-Domain": "1"]
+        )
+        guard let start = body.firstIndex(of: "["),
+              let outer = try JSONSerialization.jsonObject(with: Data(body[start...].utf8)) as? [Any],
+              let op = outer.first as? [Any], op.count > 1,
+              let payload = op[1] as? [Any], payload.count > 1,
+              let tableJSON = payload[1] as? String,
+              let table = try JSONSerialization.jsonObject(with: Data(tableJSON.utf8)) as? [Any]
         else { throw HttpError.badResponse("Не вдалося прочитати список адрес") }
 
         return table.compactMap { item -> AddressRow? in

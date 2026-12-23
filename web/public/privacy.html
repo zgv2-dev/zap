@@ -20,20 +20,19 @@
 <h2>Застосунок</h2>
 <ul>
 <li>Адреса, черга, тема та інші налаштування зберігаються лише на вашому пристрої.</li>
-<li>Графіки й загальнодоступний список адрес застосунок завантажує з нашого сервера svitlograph.zgv2.dev, який сам отримує їх з офіційного сайту zoe.com.ua.</li>
+<li>Графіки застосунок завантажує безпосередньо з офіційного сайту zoe.com.ua, а загальнодоступний список адрес — з форми «Дізнатися свою чергу» на zoe.com.ua (працює на Google Apps Script). Ці сервіси бачать звичайний мережевий запит, як під час відкриття сайту.</li>
 <li>Пошук адреси відбувається на пристрої: застосунок завантажує весь список адрес і шукає в ньому локально. Введена адреса нікуди не надсилається.</li>
 <li>Сповіщення про відключення створюються на пристрої й нікуди не надсилаються.</li>
 <li>Версія для Android, встановлена не з Google Play, перевіряє оновлення на svitlograph.zgv2.dev. Файли оновлень зберігаються в Cloudflare R2.</li>
 </ul>
 <h2>Сайт</h2>
 <ul>
-<li>Якщо ви шукаєте адресу на сайті, введений текст надсилається на наш сервер, щоб знайти збіги. Ми його не зберігаємо.</li>
-<li>Обрана черга зберігається у вашому браузері (localStorage). Файлів cookie та аналітики немає.</li>
+<li>Сайт нічого не збирає: на ньому немає форм, файлів cookie чи аналітики.</li>
 </ul>
 <h2>Сервер</h2>
 <p>Сервер svitlograph.zgv2.dev працює на платформі Vercel. Як і будь-який вебсервер, він обробляє IP-адресу та технічні дані запиту, щоб надіслати відповідь, а Vercel може недовго зберігати стандартні технічні журнали. Ми не використовуємо ці дані, щоб когось ідентифікувати, і не створюємо профілів.</p>
 <h2>Видалення даних</h2>
-<p>Щоб видалити всі дані, видаліть застосунок або очистіть дані сайту в браузері.</p>
+<p>Щоб видалити всі дані, видаліть застосунок.</p>
 <h2>Діти</h2>
 <p>Світлограф не збирає даних ні від кого, зокрема від дітей.</p>
 <h2>Зміни та контакти</h2>
@@ -47,20 +46,19 @@
 <h2>App</h2>
 <ul>
 <li>Your address, queue, theme and other settings are stored only on your device.</li>
-<li>The app downloads schedules and the public address list from our server svitlograph.zgv2.dev, which gets them from the official website zoe.com.ua.</li>
+<li>The app downloads schedules directly from the official website zoe.com.ua, and the public address list from zoe.com.ua's "find your queue" form (which runs on Google Apps Script). These services see an ordinary network request, as when you open a website.</li>
 <li>Address search runs on the device: the app downloads the whole address list and searches it locally. The address you type is not sent anywhere.</li>
 <li>Outage alerts are scheduled on the device and are not sent anywhere.</li>
 <li>The Android version installed outside Google Play checks svitlograph.zgv2.dev for updates. Update files are stored on Cloudflare R2.</li>
 </ul>
 <h2>Website</h2>
 <ul>
-<li>When you search for an address on the website, the text you type is sent to our server to find matches. We do not store it.</li>
-<li>The queue you choose is saved in your browser (localStorage). There are no cookies or analytics.</li>
+<li>The website collects nothing: it has no forms, cookies or analytics.</li>
 </ul>
 <h2>Server</h2>
 <p>svitlograph.zgv2.dev runs on Vercel. Like any web server, it processes your IP address and technical request data to send a response, and Vercel may keep standard technical logs for a short time. We do not use this data to identify anyone and build no profiles.</p>
 <h2>Deleting data</h2>
-<p>To delete all data, delete the app or clear the site's data in your browser.</p>
+<p>To delete all data, delete the app.</p>
 <h2>Children</h2>
 <p>Svitlograph collects no data from anyone, including children.</p>
 <h2>Changes and contact</h2>
@@ -72,7 +70,6 @@
   <a href="/privacy">Політика конфіденційності</a>
   <a href="/terms">Умови використання</a>
   <a href="/support">Підтримка</a>
-  <a href="/developers">API</a>
   <a href="https://github.com/zgv2-dev/zap">GitHub</a>
 </footer>
 </body>

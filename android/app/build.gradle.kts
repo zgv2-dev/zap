@@ -17,7 +17,6 @@ android {
         versionName = "1.0.0"
         // Where the app looks for updates: {base}/latest.json and {base}/zap-N.apk (Cloudflare R2, public r2.dev URL).
         buildConfigField("String", "UPDATE_BASE_URL", "\"${providers.gradleProperty("zapUpdateBaseUrl").get()}\"")
-        buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("zapApiBaseUrl").get()}\"")
     }
 
     buildTypes {
