@@ -7,34 +7,15 @@ next change, and 24-hour bars for today and tomorrow. Designed to look native in
 
 Package: `ua.zp.svitlo.widget` · minSdk 26 · targetSdk 35.
 
-## Data sources
+## Data
 
-There is no official API. The app uses public endpoints:
+All data comes from the ZAP API at <https://zap.zgv2.dev> (see `../web` and
+<https://zap.zgv2.dev/developers>), which reads the official posts on <https://www.zoe.com.ua/outage/>
+and zoe.com.ua's address → queue table at most once a minute:
 
-1. **Schedule (primary)** — the public Google Sheet behind svitlo.zp.ua
-   (`1EbK2ssChtIBRxu1FXXOEFcUJEP0mpXYBRT7LiScBOFk`), queried through the gviz endpoint:
-
-   ```
-   https://docs.google.com/spreadsheets/d/<SHEET_ID>/gviz/tq?tqx=out:json&headers=1&tq=select F where A='dd.MM.yyyy' or A='dd.MM.yyyy'
-   ```
-
-   The response is JSONP (`google.visualization.Query.setResponse({...})`). Each row's column F is a
-   JSON string: `{"date":"05.11.2026","updated_time":"09:50","schedule":[{"subqueue":"3.1","intervals":[{"start":"00:00","end":"05:00"},...]},...]}`.
-   Intervals are OFF periods in 30-minute steps; everything else is ON. `end` may be `24:00`.
-
-2. **Schedule (fallback)** — the official posts on <https://www.zoe.com.ua/outage/>, parsed from
-   HTML (`<article>` title gives the date, lines like `3.1: 00:00–05:00, 09:00–14:00`).
-
-3. **Address → queue** — the Apps Script behind zoe.com.ua's "Дізнатися свою чергу" form. A POST
-   that replicates `google.script.run.getData()` returns the whole table (~13k rows, ~1 MB):
-   `[street, house, queue, hours-not-switched-off, emergency-queue]`. It is downloaded fresh on
-   every search and filtered on the device. Rows with an empty queue are not switched off.
-
-No caching: the address table is fetched on each search and the schedule is fetched on every
-refresh (app open, "Оновити зараз", and every 15 minutes via WorkManager). The last fetched
-schedule is stored only so the widget can still render when offline.
-
-Only planned schedules are shown; emergency outages are not.
+- `GET /api/v1/schedule`: yesterday, today and tomorrow, OFF intervals per queue in 30-minute steps.
+- `GET /api/v1/addresses`: the whole address table, searched on the device.
+- `GET /api/android/latest.json` and `/api/android/zap-X.Y.Z.apk`: self-updates.
 
 ## Build
 

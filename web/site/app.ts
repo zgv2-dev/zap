@@ -1,7 +1,7 @@
 // Website script: Android download link, address search and the live schedule for a queue.
 
 type Interval = [from: string, to: string];
-interface Day { date: string; source: string; queues: Record<string, Interval[]> }
+interface Day { date: string; queues: Record<string, Interval[]> }
 interface ScheduleResponse { fetchedAt: string; stale: boolean; days: Day[] }
 interface Match { street: string; house: string; queue: string; notOff: string }
 
@@ -99,7 +99,7 @@ async function showSchedule() {
   }
   if (!days.some((d) => d.date > now.date)) nodes.push(el('p', { className: 'muted day' }, 'Графік на завтра ще не опубліковано.'));
   const t = new Date(data.fetchedAt).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
-  nodes.push(el('p', { className: 'muted day' }, `Оновлено о ${t}${data.stale ? ' (джерела зараз недоступні)' : ''}`));
+  nodes.push(el('p', { className: 'muted day' }, `Оновлено о ${t}${data.stale ? ' (zoe.com.ua зараз недоступний)' : ''}`));
   result.replaceChildren(...nodes);
 }
 

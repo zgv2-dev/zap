@@ -2,9 +2,10 @@
 
 SwiftUI app plus a WidgetKit widget for the Zaporizhzhia planned outage schedule. It's a port of the Android app in `../svitlo-widget`.
 
-- **Address → черга:** the zoe.com.ua "Дізнатися свою чергу" Apps Script table, downloaded each time the app opens, kept in memory and searched as you type. You can also pick the черга by hand.
-- **Schedule:** the official posts on zoe.com.ua/outage are used first, and the svitlo.zp.ua Google Sheet fills in any day zoe doesn't have. Both are fetched in parallel.
-- **No caching:** the schedule is never stored. The widget fetches fresh data on every timeline reload (iOS allows about every 30 minutes) and the app fetches on open, on pull-to-refresh and with "Оновити зараз". The App Group holds only the chosen address and черга.
+- **Data:** everything comes from the ZAP API at https://zap.zgv2.dev (see `../web`), which reads the official posts on zoe.com.ua at most once a minute.
+- **Address → черга:** the address table from `/api/v1/addresses`, downloaded each time the app opens, kept in memory and searched as you type. You can also pick the черга by hand.
+- **Schedule:** `/api/v1/schedule?queue=…`.
+- **No caching on the phone:** the schedule is never stored. The widget fetches fresh data on every timeline reload (iOS allows about every 30 minutes) and the app fetches on open, on pull-to-refresh and with "Оновити зараз". The App Group holds only the chosen address and черга.
 - **Widget sizes:** small and medium on the Home Screen, plus rectangular, circular and inline on the Lock Screen. The countdown ticks live (`Text(timerInterval:)`), and the timeline has an entry for every half-hour so the headline and the "now" marker flip on time between fetches.
 
 Only planned outages (ГПВ) are shown. Emergency outages are not.

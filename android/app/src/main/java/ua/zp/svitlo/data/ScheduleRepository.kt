@@ -7,7 +7,7 @@ import java.time.LocalDate
 
 /**
  * Schedules come from the ZAP API (https://zap.zgv2.dev/api/v1/schedule), which collects them from
- * zoe.com.ua and the svitlo.zp.ua sheet at most once a minute, so the source sites aren't hit on every
+ * the official posts on zoe.com.ua at most once a minute, so zoe.com.ua isn't hit on every
  * refresh. The API lists only OFF intervals in 30-minute steps; everything else is ON.
  */
 object ScheduleRepository {

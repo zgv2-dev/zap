@@ -111,7 +111,7 @@ struct ContentView: View {
 
     private var footer: some View {
         let time = model.schedule.map { "оновлено о \(Kyiv.hhmm($0.fetchedAt))" } ?? "ще не оновлено"
-        return Text("Дані з zoe.com.ua та svitlo.zp.ua, \(time). Графік може змінитися протягом дня.")
+        return Text("Дані з zoe.com.ua, \(time). Графік може змінитися протягом дня.")
             .frame(maxWidth: .infinity, alignment: .center)
             .multilineTextAlignment(.center)
     }

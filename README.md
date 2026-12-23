@@ -11,9 +11,8 @@ Live at **[zap.zgv2.dev](https://zap.zgv2.dev)**.
 
 ## Data
 
-ZAP has no data of its own. The API collects the public schedules from the official posts on
-[zoe.com.ua](https://www.zoe.com.ua/outage/) (which win) and the [svitlo.zp.ua](https://svitlo.zp.ua) spreadsheet
-(which fills in missing days), plus zoe.com.ua's address → queue table. It fetches them at most once a minute
+ZAP has no data of its own. The API reads the official schedule posts on
+[zoe.com.ua](https://www.zoe.com.ua/outage/) and zoe.com.ua's address → queue table. It fetches them at most once a minute
 and keeps them in Vercel's Runtime Cache, so the source sites are not hit on every refresh of every phone.
 See [zap.zgv2.dev/developers](https://zap.zgv2.dev/developers).
 
@@ -26,7 +25,7 @@ Deploy on Vercel with **Root Directory** set to `web`; everything else comes fro
 ```sh
 cd web
 npm install
-npm test        # parsers against saved copies of the source pages
+npm test        # parsers against saved copies of the zoe.com.ua pages
 npm run check   # type-check API and site
 ```
 

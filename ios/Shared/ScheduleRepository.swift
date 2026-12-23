@@ -1,7 +1,7 @@
 import Foundation
 
 /// The ZAP API (https://zap.zgv2.dev), the apps' single data source. It collects schedules from
-/// zoe.com.ua and the svitlo.zp.ua sheet at most once a minute, so the source sites aren't hit on every refresh.
+/// the official posts on zoe.com.ua at most once a minute, so zoe.com.ua isn't hit on every refresh.
 enum Api {
     static let base = URL(string: "https://zap.zgv2.dev/api/v1/")!
 }
