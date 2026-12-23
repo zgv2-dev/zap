@@ -1,0 +1,10 @@
+.DS_Store
+release/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+.env*

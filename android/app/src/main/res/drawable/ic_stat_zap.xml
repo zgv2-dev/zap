@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ZAP lightning Z as a 24dp monochrome status/notification icon (100×120 path centred in 120×120). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <group android:translateX="10">
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M6,2 H96 V18 L58,52 H84 L32,100 H94 V118 H4 V102 L42,68 H16 L70,20 H6 Z" />
+    </group>
+</vector>

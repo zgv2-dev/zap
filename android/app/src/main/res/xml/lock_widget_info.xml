@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One UI lock-screen row: tiny/small (0x3), monotone style (0x2), lock + AOD host (0x2). Not shown in home-screen pickers. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/lock_ring" android:previewLayout="@layout/lock_ring"
+    android:targetCellWidth="1" android:targetCellHeight="1"
+    android:minWidth="40dp" android:minHeight="40dp"
+    android:updatePeriodMillis="0"
+    app:widgetSize="0x3" app:widgetStyle="0x2" app:targetHost="0x2"
+    app:initialLayoutTiny="@layout/lock_ring" app:previewLayoutTiny="@layout/lock_ring"
+    app:initialLayoutSmall="@layout/lock_ring" app:previewLayoutSmall="@layout/lock_ring" />

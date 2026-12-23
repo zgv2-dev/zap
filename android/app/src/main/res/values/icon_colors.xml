@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon backgrounds, one per theme (activity-alias icons in the manifest). -->
+<resources>
+    <color name="icon_bg_warm">#FFFFD9BE</color>
+    <color name="icon_bg_pink">#FFFFD6E5</color>
+    <color name="icon_bg_redblack">#FF0B0B0C</color>
+    <color name="icon_bg_bluey">#FFFFD500</color>
+    <color name="icon_bg_neon">#FF070A08</color>
+    <color name="icon_bg_br2049">#FF1A1206</color>
+    <color name="icon_bg_amoled">#FF000000</color>
+    <color name="icon_bg_mint">#FFBFEBD8</color>
+</resources>

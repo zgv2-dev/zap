@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="c_bg">#FF2A211C</color>
+    <color name="c_text">#FFF3E6DC</color>
+    <color name="c_dim">#FFD3C1B4</color>
+    <color name="c_on">#FFFFB98C</color>
+    <color name="c_maybe">#FF8A5A3C</color>
+    <color name="c_off">#FF40332B</color>
+    <color name="c_track">#FF40332B</color>
+    <color name="c_hatch">#FF67574C</color>
+    <color name="c_chip">#FF6E2A2E</color>
+    <color name="c_badge">#FF6B3B1E</color>
+    <color name="c_badge_text">#FFFFE3D0</color>
+</resources>

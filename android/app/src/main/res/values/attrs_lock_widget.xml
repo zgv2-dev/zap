@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Samsung One UI lock-screen widget row (read by One UI's AppWidgetService from res-auto, like Samsung Weather). -->
+<resources>
+    <attr name="widgetSize" format="string" />
+    <attr name="widgetStyle" format="string" />
+    <attr name="targetHost" format="string" />
+    <attr name="initialLayoutTiny" format="reference" />
+    <attr name="previewLayoutTiny" format="reference" />
+    <attr name="initialLayoutSmall" format="reference" />
+    <attr name="previewLayoutSmall" format="reference" />
+</resources>

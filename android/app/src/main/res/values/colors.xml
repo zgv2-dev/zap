@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ZAP warm pastel palette (fixed, not wallpaper-based). Card-style widget colours, light; dark in values-night. -->
+<resources>
+    <color name="ic_launcher_bg">#FF1F2A44</color>
+
+    <color name="c_bg">#FFFBEDE1</color>          <!-- surfaceContainer -->
+    <color name="c_text">#FF3A2A20</color>        <!-- onSurface -->
+    <color name="c_dim">#FF6E5A4D</color>         <!-- onSurfaceVariant, darkened for ≥4.5:1 -->
+    <color name="c_on">#FFF4A06B</color>          <!-- power on -->
+    <color name="c_maybe">#FFF7CFA6</color>
+    <color name="c_off">#FFF0DCCB</color>
+    <color name="c_track">#FFF0DCCB</color>       <!-- surfaceContainerHighest -->
+    <color name="c_hatch">#FFD5C1B0</color>       <!-- outline at ~45% over the track -->
+    <color name="c_chip">#FFF9D2D2</color>        <!-- errorContainer (rose) -->
+    <color name="c_badge">#FFFFD9BE</color>       <!-- primaryContainer -->
+    <color name="c_badge_text">#FF4A2208</color>
+</resources>

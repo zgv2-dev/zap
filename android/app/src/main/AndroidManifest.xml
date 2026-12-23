@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Self-update: the user confirms every install in the system dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Android 16 Live Updates (lock screen, status chip, Samsung Now Bar on One UI 8+). -->
+
+    <!-- Earlier app IDs, to offer removing an old copy. -->
+    <queries>
+        <package android:name="ua.zp.svitlo.widget" />
+        <package android:name="com.zgv2.zap" />
+    </queries>
+
+    <application
+        android:name=".SvitloApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Svitlo">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Launcher entry lives on the Icon* aliases below. -->
+            <!-- Lets launchers (Niagara included) open the app as the widget's "reconfigure" screen -->
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+
+        <!-- Launcher icons, one per theme; exactly one is enabled (AppIcon.kt). Warm pastel is the default. -->
+        <activity-alias android:name=".IconWarm" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_warm" android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconPink" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_pink" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconRedBlack" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_redblack" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconBlueYellow" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_bluey" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconNeon" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_neon" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconDust" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_br2049" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconAmoled" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_amoled" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".IconMint" android:targetActivity=".ui.MainActivity" android:exported="true"
+            android:icon="@mipmap/ic_launcher_mint" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- One UI lock-screen row widget (Samsung format; other launchers ignore it). -->
+        <receiver android:name=".widget.LockWidget" android:exported="false" android:label="ZAP">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/lock_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.ScheduleWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <!-- Redraw + reschedule the switch-time alarm (alarms are lost on reboot / clock change) -->
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <!-- After an app update: fully re-inflate widgets placed by an older version -->
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/schedule_widget_info" />
+        </receiver>
+
+        <receiver android:name=".update.InstallReceiver" android:exported="false" />
+        <receiver android:name=".widget.PinnedReceiver" android:exported="false" />
+    </application>
+</manifest>

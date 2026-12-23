@@ -1,0 +1,8 @@
+*.xcodeproj/
+build/
+DerivedData/
+*.xcarchive
+App/Info.plist
+Widget/Info.plist
+App/Svitlo.entitlements
+Widget/SvitloWidget.entitlements
