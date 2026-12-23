@@ -4,6 +4,7 @@
   --surface: #FFF8F2; --scl: #FAF2E8; --sco: #F4ECE2; --sch: #EEE7DC; --schh: #E9E1D6;
   --on: #1F1B13; --onv: #4D4639; --ov: #D0C5B4; --outline: #7F7667;
   --ec: #FFDAD6; --on-ec: #410002; --err: #BA1A1A;
+  --bolt: #F2B544;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -13,6 +14,7 @@
     --surface: #16130B; --scl: #1F1B13; --sco: #231F17; --sch: #2E2921; --schh: #39342B;
     --on: #EAE1D4; --onv: #D0C5B4; --ov: #4D4639; --outline: #998F80;
     --ec: #93000A; --on-ec: #FFDAD6; --err: #FFB4AB;
+    --bolt: #FFD27A;
   }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,9 +26,9 @@ body {
 a { color: var(--primary); }
 main, header, footer { max-width: 880px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--on); }
-.brand svg { height: 28px; width: 24px; color: var(--primary); }
-.brand span { font-weight: 800; font-size: 24px; letter-spacing: -.5px; }
+@font-face { font-family: 'Svitlograph Wordmark'; src: url('/wordmark.woff2') format('woff2'); font-weight: 900; font-display: block; }
+.brand { font: 900 26px/1 'Svitlograph Wordmark', system-ui, sans-serif; letter-spacing: -.01em; text-decoration: none; color: var(--on); white-space: nowrap; }
+.brand svg { height: .84em; width: .71em; margin-right: .15em; vertical-align: -.065em; color: var(--bolt); }
 nav a { margin-left: 18px; color: var(--onv); text-decoration: none; font-size: 15px; }
 nav a:hover { color: var(--on); }
 

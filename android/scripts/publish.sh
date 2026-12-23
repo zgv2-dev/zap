@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build the release APK and publish it as a ZAP self-update to the Cloudflare R2 bucket "zap-updates".
-# The app and the website download it through https://zap.zgv2.dev/api/android/, which proxies the bucket.
+# Build the release APK and publish it as a Svitlograph self-update to the Cloudflare R2 bucket "zap-updates".
+# The app and the website download it through https://svitlograph.zgv2.dev/api/android/, which proxies the bucket.
 # Bump versionName (semver) and versionCode (+1) in app/build.gradle.kts first.
 # Usage: scripts/publish.sh ["short Ukrainian changelog"]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(cd .. && pwd)"
 BUCKET=zap-updates
-NOTES="${1:-Нова версія ZAP}"
+NOTES="${1:-Нова версія Світлографа}"
 
 export JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 21)}"
 ./gradlew --quiet assembleRelease
@@ -15,7 +15,7 @@ export JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 21)}"
 CODE=$(grep -E '^\s*versionCode = ' app/build.gradle.kts | grep -oE '[0-9]+')
 NAME=$(grep -E '^\s*versionName = ' app/build.gradle.kts | grep -oE '"[^"]+"' | tr -d '"')
 APK="$ROOT/release/zap.apk"            # copied there by the assembleRelease hook
-VERSIONED="svitlograf-$NAME.apk"     # semver, e.g. svitlograf-1.0.0.apk
+VERSIONED="svitlograph-$NAME.apk"    # semver, e.g. svitlograph-1.0.0.apk
 cp "$APK" "$ROOT/release/$VERSIONED"
 SHA=$(shasum -a 256 "$APK" | cut -d' ' -f1)
 

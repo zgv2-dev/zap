@@ -11,7 +11,7 @@ data class AddressMatch(val label: String, val queue: String) {
 }
 
 /**
- * Address → queue table from the ZAP API (https://zap.zgv2.dev/api/v1/addresses), which mirrors zoe.com.ua's
+ * Address → queue table from the ZAP API (https://svitlograph.zgv2.dev/api/v1/addresses), which mirrors zoe.com.ua's
  * "Дізнатися свою чергу" table (~13k rows): [street, house, queue, hours-not-switched-off].
  * Downloaded whenever it's needed and searched on the device, so the typed address never leaves the phone.
  */

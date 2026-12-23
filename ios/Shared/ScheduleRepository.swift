@@ -1,9 +1,9 @@
 import Foundation
 
-/// The ZAP API (https://zap.zgv2.dev), the apps' single data source. It collects schedules from
+/// The Svitlograph API (https://svitlograph.zgv2.dev), the apps' single data source. It collects schedules from
 /// the official posts on zoe.com.ua at most once a minute, so zoe.com.ua isn't hit on every refresh.
 enum Api {
-    static let base = URL(string: "https://zap.zgv2.dev/api/v1/")!
+    static let base = URL(string: "https://svitlograph.zgv2.dev/api/v1/")!
 }
 
 /// Yesterday, today and tomorrow (Kyiv) from `GET /api/v1/schedule?queue=…`.

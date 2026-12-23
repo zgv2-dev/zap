@@ -9,13 +9,13 @@ Package: `ua.zp.svitlo.widget` · minSdk 26 · targetSdk 35.
 
 ## Data
 
-All data comes from the Svitlograf API at <https://zap.zgv2.dev> (see `../web` and
-<https://zap.zgv2.dev/developers>), which reads the official posts on <https://www.zoe.com.ua/outage/>
+All data comes from the Svitlograph API at <https://svitlograph.zgv2.dev> (see `../web` and
+<https://svitlograph.zgv2.dev/developers>), which reads the official posts on <https://www.zoe.com.ua/outage/>
 and zoe.com.ua's address → queue table at most once a minute:
 
 - `GET /api/v1/schedule`: yesterday, today and tomorrow, OFF intervals per queue in 30-minute steps.
 - `GET /api/v1/addresses`: the whole address table, searched on the device.
-- `GET /api/android/latest.json` and `/api/android/svitlograf-X.Y.Z.apk`: self-updates.
+- `GET /api/android/latest.json` and `/api/android/svitlograph-X.Y.Z.apk`: self-updates.
 
 ## Build
 
