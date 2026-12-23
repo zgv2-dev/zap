@@ -25,7 +25,7 @@ a { color: var(--primary); }
 main, header, footer { max-width: 880px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
 .brand { display: flex; align-items: flex-end; gap: 2px; text-decoration: none; color: var(--on); }
-.brand svg { height: 30px; width: 25.5px; color: var(--primary); margin-right: 1px; }
+.brand svg { height: 30px; width: 25px; fill: var(--primary); }
 .brand span { font-weight: 900; font-size: 34px; letter-spacing: -1.5px; line-height: .82; }
 nav a { margin-left: 18px; color: var(--onv); text-decoration: none; font-size: 15px; }
 nav a:hover { color: var(--on); }
