@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAP API</title>
+<title>API Світлографа</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="/" aria-label="ZAP"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M6 2H96V18L58 52H84L32 100H94V118H4V102L42 68H16L70 20H6Z"/></svg><span>AP</span></a>
+  <a class="brand" href="/"><svg viewBox="-6 -6 112 132" aria-hidden="true"><path d="M64 2 L12 70 H46 L34 118 L88 46 H54 Z" fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></svg><span>Світлограф</span></a>
   <nav><a href="/#schedule">Графік</a><a href="/support">Підтримка</a></nav>
 </header>
 <main class="doc">
 <h1>API</h1>
-<p>Відкритий JSON API, з якого дані беруть застосунки ZAP. Дані з офіційних графіків на zoe.com.ua оновлюються не частіше ніж раз на хвилину. Використання — згідно з <a href="/terms">умовами</a>.</p>
+<p>Відкритий JSON API, з якого дані беруть застосунки Світлографа. Дані з офіційних графіків на zoe.com.ua оновлюються не частіше ніж раз на хвилину. Використання — згідно з <a href="/terms">умовами</a>.</p>
 <h2>GET /api/v1/schedule</h2>
 <p>Графік на вчора, сьогодні й завтра (за Києвом), якщо його вже опубліковано. Для кожної черги — інтервали <b>без світла</b>, решта доби зі світлом. <code>"24:00"</code> означає північ. Необов’язковий параметр <code>?queue=3.1</code> залишає одну чергу.</p>
 <pre class="card">{
@@ -33,7 +33,7 @@
 <p>Остання версія застосунку для Android: <code>{ "versionCode", "versionName", "apk", "sha256", "notes" }</code>. Файл — <code>/api/android/{apk}</code>, або просто <a href="/download/android">/download/android</a>.</p>
 </main>
 <footer>
-  <span>© 2026 ZAP</span>
+  <span>© 2026 Світлограф</span>
   <a href="/privacy">Політика конфіденційності</a>
   <a href="/terms">Умови використання</a>
   <a href="/support">Підтримка</a>

@@ -1,4 +1,4 @@
-const UA = 'Mozilla/5.0 (compatible; ZAP/1.0; +https://zap.zgv2.dev)';
+const UA = 'Mozilla/5.0 (compatible; Svitlograf/1.0; +https://zap.zgv2.dev)';
 
 export async function getText(url: string, init: RequestInit = {}): Promise<string> {
   const res = await fetch(url, {

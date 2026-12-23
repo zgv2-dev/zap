@@ -15,7 +15,7 @@ export JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 21)}"
 CODE=$(grep -E '^\s*versionCode = ' app/build.gradle.kts | grep -oE '[0-9]+')
 NAME=$(grep -E '^\s*versionName = ' app/build.gradle.kts | grep -oE '"[^"]+"' | tr -d '"')
 APK="$ROOT/release/zap.apk"            # copied there by the assembleRelease hook
-VERSIONED="zap-$NAME.apk"            # semver, e.g. zap-1.0.0.apk
+VERSIONED="svitlograf-$NAME.apk"     # semver, e.g. svitlograf-1.0.0.apk
 cp "$APK" "$ROOT/release/$VERSIONED"
 SHA=$(shasum -a 256 "$APK" | cut -d' ' -f1)
 
