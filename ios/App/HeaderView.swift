@@ -8,7 +8,7 @@ struct HeaderView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center) {
-                Wordmark(height: 30)
+                Wordmark()
                 Spacer()
                 GlassCircleButton { Task { await model.refreshSchedule() } } label: {
                     Image(systemName: "arrow.clockwise")

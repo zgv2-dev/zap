@@ -81,7 +81,7 @@ struct WidgetMessage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ZBolt().fill(Zap.zMark).frame(width: 20, height: 24).widgetAccentable()
+            ZBolt().fill(Zap.zMark).frame(width: 24 * 112 / 132, height: 24).widgetAccentable()
             Text(text).font(.system(size: 15, weight: .semibold)).foregroundStyle(palette.text).lineLimit(4)
             Spacer(minLength: 0)
         }

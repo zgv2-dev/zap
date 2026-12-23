@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ZAP</string>
-    <string name="widget_name">ZAP</string>
-    <string name="widget_description">ZAP — графік відключень світла</string>
+    <string name="app_name">Світлограф</string>
+    <string name="widget_name">Світлограф</string>
+    <string name="widget_description">Світлограф — графік відключень світла</string>
 </resources>

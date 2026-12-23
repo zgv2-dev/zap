@@ -20,7 +20,7 @@ fun Header(place: Place?, onRefresh: () -> Unit, modifier: Modifier = Modifier) 
     val cs = MaterialTheme.colorScheme
     Row(modifier.fillMaxWidth().padding(top = 12.dp, start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Wordmark(46.dp, textColor = cs.onSurface)
+            Wordmark(textColor = cs.onSurface)
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.LocationOn, null, Modifier.size(16.dp), tint = cs.onSurfaceVariant)

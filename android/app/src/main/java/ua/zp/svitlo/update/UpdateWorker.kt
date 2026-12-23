@@ -42,7 +42,7 @@ class UpdateWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
             val open = PendingIntent.getActivity(ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
             val n = NotificationCompat.Builder(ctx, CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_mono)
-                .setContentTitle("Доступне оновлення ZAP ${info.versionName}")
+                .setContentTitle("Доступне оновлення Світлографа ${info.versionName}")
                 .setContentText(info.notes.ifBlank { "Натисніть, щоб оновити" })
                 .setContentIntent(open)
                 .setAutoCancel(true)

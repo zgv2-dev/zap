@@ -123,7 +123,7 @@ final class AppModel: ObservableObject {
     func setNotify(_ on: Bool) async {
         notifyMessage = nil
         if on, !(await Notifier.requestPermission()) {
-            notifyMessage = "Дозвольте сповіщення для ZAP у Параметрах."
+            notifyMessage = "Дозвольте сповіщення для Світлографа в Параметрах."
             notify = false
             return
         }

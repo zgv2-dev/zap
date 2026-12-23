@@ -1,34 +1,49 @@
 import SwiftUI
+import UIKit
 
-/// The lightning "Z" of the ZAP wordmark (100×120 path, same as the Android launcher icon).
+/// The app's name as the wordmark shows it (DEV may still pick "світлограф").
+let wordmarkText = "Світлограф"
+
+/// The soft bolt of the app icon (100×120 path, same as the Android wordmark), filled and stroked
+/// (12 units, round join) in a 112×132 box because the stroke overflows the path by 6 units.
 struct ZBolt: Shape {
     func path(in rect: CGRect) -> Path {
-        let pts: [(CGFloat, CGFloat)] = [(6, 2), (96, 2), (96, 18), (58, 52), (84, 52), (32, 100), (94, 100),
-                                         (94, 118), (4, 118), (4, 102), (42, 68), (16, 68), (70, 20), (6, 20)]
-        let s = min(rect.width / 100, rect.height / 120)
-        let dx = rect.minX + (rect.width - 100 * s) / 2, dy = rect.minY + (rect.height - 120 * s) / 2
+        let pts: [(CGFloat, CGFloat)] = [(64, 2), (12, 70), (46, 70), (34, 118), (88, 46), (54, 46)]
+        let s = min(rect.width / 112, rect.height / 132)
+        let dx = rect.minX + (rect.width - 112 * s) / 2 + 6 * s, dy = rect.minY + (rect.height - 132 * s) / 2 + 6 * s
         var p = Path()
         p.addLines(pts.map { CGPoint(x: dx + $0.0 * s, y: dy + $0.1 * s) })
         p.closeSubpath()
-        return p
+        return p.union(p.strokedPath(StrokeStyle(lineWidth: 12 * s, lineJoin: .round)))
     }
 }
 
-/// "ZAP": the bolt Z, then "AP" in black weight, bottoms aligned.
+/// The soft bolt (≈1.1× the cap height, centred on the caps), an 8-unit gap, then [wordmarkText].
+/// Steps the font down when the header is too narrow for the full size.
 struct Wordmark: View {
-    var height: CGFloat = 30
+    var size: CGFloat = 30
 
     var body: some View {
-        HStack(alignment: .lastTextBaseline, spacing: height * 0.04) {
-            ZBolt().fill(Zap.zMark)
-                .frame(width: height * 100 / 120, height: height)
-                .alignmentGuide(.lastTextBaseline) { $0[.bottom] }
-            Text("AP")
-                .font(.system(size: height * 1.3, weight: .black, design: .default).width(.expanded))
-                .kerning(-0.5)
-                .foregroundStyle(Zap.text)
+        ViewThatFits(in: .horizontal) {
+            ForEach([size, size * 0.9, size * 0.8, size * 0.7], id: \.self) { mark($0) }
         }
         .accessibilityElement()
-        .accessibilityLabel("ZAP")
+        .accessibilityLabel(wordmarkText)
+    }
+
+    private func mark(_ size: CGFloat) -> some View {
+        let cap = UIFont.systemFont(ofSize: size, weight: .black).capHeight
+        let bolt = cap * 1.1
+        return HStack(alignment: .firstTextBaseline, spacing: bolt * 8 / 132) {
+            ZBolt().fill(Zap.zMark)
+                .frame(width: bolt * 112 / 132, height: bolt)
+                .alignmentGuide(.firstTextBaseline) { $0[.bottom] - (bolt - cap) / 2 }
+            Text(wordmarkText)
+                .font(.system(size: size, weight: .black).width(.expanded))
+                .kerning(-0.5)
+                .foregroundStyle(Zap.text)
+                .lineLimit(1)
+                .fixedSize()
+        }
     }
 }

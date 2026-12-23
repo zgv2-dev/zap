@@ -21,7 +21,7 @@ private val OLD_PACKAGES = listOf("ua.zp.svitlo.widget", "com.zgv2.zap")
 private fun installedOldApp(ctx: Context) =
     OLD_PACKAGES.firstOrNull { runCatching { ctx.packageManager.getPackageInfo(it, 0) }.isSuccess }
 
-/** "Стара версія ZAP ще встановлена" with an uninstall button; gone once the old app is removed (re-checked on resume). */
+/** "Стара версія Світлографа ще встановлена" with an uninstall button; gone once the old app is removed (re-checked on resume). */
 @Composable
 fun OldAppCard(modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
@@ -30,9 +30,9 @@ fun OldAppCard(modifier: Modifier = Modifier) {
     val pkg = old ?: return
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(28.dp), modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Стара версія ZAP ще встановлена", style = MaterialTheme.typography.titleMedium)
+            Text("Стара версія Світлографа ще встановлена", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Тепер ZAP — окремий застосунок. Стару версію можна видалити. Адресу доведеться ввести знову, а віджет — додати заново.",
+                "Тепер Світлограф — окремий застосунок. Стару версію можна видалити. Адресу доведеться ввести знову, а віджет — додати заново.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             Button(onClick = { ctx.startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$pkg"))) }, shape = RoundedCornerShape(20.dp)) {

@@ -13,7 +13,7 @@ struct ScheduleWidget: Widget {
         StaticConfiguration(kind: "ScheduleWidget", provider: Provider()) { entry in
             ScheduleWidgetView(entry: entry)
         }
-        .configurationDisplayName("ZAP")
+        .configurationDisplayName("Світлограф")
         .description("Чи є світло зараз і коли його вимкнуть або увімкнуть.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }

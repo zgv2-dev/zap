@@ -61,7 +61,7 @@ struct ContentView: View {
                 .foregroundStyle(Zap.accent)
                 .frame(width: 48, height: 48)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Zap.accent.opacity(0.14)))
-            Text("Утримуйте палець на головному екрані, торкніться **Редагувати → Додати віджет** і знайдіть **ZAP**")
+            Text("Утримуйте палець на головному екрані, торкніться **Редагувати → Додати віджет** і знайдіть **Світлограф**")
                 .font(.subheadline)
         }
         .padding(.vertical, 4)

@@ -1,4 +1,4 @@
-# Світло ЗП — power outage schedule widget (Zaporizhzhia)
+# Світлограф (Svitlograph) — power outage schedule widget (Zaporizhzhia)
 
 Android app + resizable home-screen widget (Jetpack Glance) that shows the planned outage
 schedule of АТ «Запоріжжяобленерго» for your queue (1.1–6.2): current state, countdown to the
@@ -15,7 +15,7 @@ and zoe.com.ua's address → queue table at most once a minute:
 
 - `GET /api/v1/schedule`: yesterday, today and tomorrow, OFF intervals per queue in 30-minute steps.
 - `GET /api/v1/addresses`: the whole address table, searched on the device.
-- `GET /api/android/latest.json` and `/api/android/svitlograph-X.Y.Z.apk`: self-updates.
+- `GET /api/android/latest.json` and `/api/android/svitlograf-X.Y.Z.apk`: self-updates.
 
 ## Build
 

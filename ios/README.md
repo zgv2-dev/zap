@@ -2,7 +2,7 @@
 
 SwiftUI app plus a WidgetKit widget for the Zaporizhzhia planned outage schedule. It's a port of the Android app in `../svitlo-widget`.
 
-- **Data:** everything comes from the ZAP API at https://svitlograph.zgv2.dev (see `../web`), which reads the official posts on zoe.com.ua at most once a minute.
+- **Data:** everything comes from the Svitlograph API at https://svitlograph.zgv2.dev (see `../web`), which reads the official posts on zoe.com.ua at most once a minute.
 - **Address → черга:** the address table from `/api/v1/addresses`, downloaded each time the app opens, kept in memory and searched as you type. You can also pick the черга by hand.
 - **Schedule:** `/api/v1/schedule?queue=…`.
 - **No caching on the phone:** the schedule is never stored. The widget fetches fresh data on every timeline reload (iOS allows about every 30 minutes) and the app fetches on open, on pull-to-refresh and with "Оновити зараз". The App Group holds only the chosen address and черга.
@@ -42,7 +42,7 @@ Signing is automatic. On the first build Xcode registers both bundle IDs (`dev.z
 
 ## TestFlight
 
-1. In [App Store Connect](https://appstoreconnect.apple.com) → Apps → **+** → New App: platform iOS, name "ZAP" (or any free name), primary language Ukrainian, bundle ID `dev.zgv2.zap`, any SKU.
+1. In [App Store Connect](https://appstoreconnect.apple.com) → Apps → **+** → New App: platform iOS, name "Світлограф" (or any free name), primary language Ukrainian, bundle ID `dev.zgv2.zap`, any SKU.
 2. Archive and upload, either way:
    - **Xcode:** select "Any iOS Device (arm64)", then Product → Archive → Distribute App → App Store Connect → Upload.
    - **Command line:** put your Team ID in `ExportOptions.plist`, then:

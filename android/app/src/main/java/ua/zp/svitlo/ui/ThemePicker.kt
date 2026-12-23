@@ -57,7 +57,7 @@ fun ThemePicker(currentId: String, modifier: Modifier = Modifier) {
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
         Text(
-            "Іконка ZAP на головному екрані теж змінить колір; деякі лаунчери на мить прибирають її з робочого столу.",
+            "Іконка Світлографа на головному екрані теж змінить колір; деякі лаунчери на мить прибирають її з робочого столу.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

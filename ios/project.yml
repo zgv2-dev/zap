@@ -36,7 +36,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: ZAP
+        CFBundleDisplayName: Світлограф
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
@@ -78,7 +78,7 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: ZAP
+        CFBundleDisplayName: Світлограф
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

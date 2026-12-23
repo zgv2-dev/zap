@@ -22,7 +22,7 @@ struct ScheduleWidgetView: View {
         if let schedule = entry.schedule, entry.queue != nil {
             WidgetFace(family: family, schedule: schedule, now: entry.date, palette: palette)
         } else {
-            let text = entry.queue == nil ? "Вкажіть адресу в застосунку ZAP" : (entry.error ?? "Завантаження графіка…")
+            let text = entry.queue == nil ? "Вкажіть адресу в застосунку Світлограф" : (entry.error ?? "Завантаження графіка…")
             switch family {
             case .accessoryInline: Text(entry.queue == nil ? "Вкажіть адресу" : "Немає даних")
             case .accessoryCircular: Image(systemName: "bolt.badge.clock")

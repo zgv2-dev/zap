@@ -1,4 +1,4 @@
-> **Now Bar dropped in ZAP 3.5.** The "Світло зараз" notification, its channels and the settings
+> **Now Bar dropped in Svitlograph 3.5.** The "Світло зараз" notification, its channels and the settings
 > checklist were removed; the round lock-screen ring widget and the home widget stay.
 > Why: on the owner's retail S25 Ultra (One UI 9), the "Live notifications for all apps" toggle is not in
 > Developer options. Samsung's Settings code still holds it (key `notification_nowbar_test`, title
@@ -10,11 +10,11 @@
 > (`adb shell settings put secure enable_notification_nowbar_test 1`), and apps on Samsung's own allowlist
 > get the Now Bar without it. Not worth asking users to use adb, so the widget alone covers the lock screen.
 
-# ZAP on the Samsung lock screen
+# Svitlograph on the Samsung lock screen
 
-How ZAP gets onto the lock screen of a Galaxy S25 Ultra (SM-S938B) running One UI 9.0 / Android 17 (SDK 37), as of December 2026. Everything here was tested on that phone over USB with a throwaway test app (`dev.zgv2.zap.spike`, since removed). The behaviour was then read from Samsung's own code: SystemUI and the AOD service, decompiled with jadx.
+How Svitlograph gets onto the lock screen of a Galaxy S25 Ultra (SM-S938B) running One UI 9.0 / Android 17 (SDK 37), as of December 2026. Everything here was tested on that phone over USB with a throwaway test app (`dev.zgv2.zap.spike`, since removed). The behaviour was then read from Samsung's own code: SystemUI and the AOD service, decompiled with jadx.
 
-ZAP 3.1 ships the results:
+Svitlograph 3.1 ships the results:
 - the "Світло зараз" notification (`live/LiveStatus.kt`, `live/LiveChecks.kt`, `ui/NowBarRow.kt`)
 - the round lock-screen widget (`widget/LockWidget.kt`, `widget/LockRing.kt`, `res/xml/lock_widget_info.xml`)
 
@@ -26,18 +26,18 @@ ZAP 3.1 ships the results:
 
 1. **An Android 16 "Live Update" (promoted ongoing notification).** It has to meet all of these:
    - Manifest permission `android.permission.POST_PROMOTED_NOTIFICATIONS` (not a runtime permission).
-   - Extra `android.requestPromotedOngoing = true` (`Notification.EXTRA_REQUEST_PROMOTED_ONGOING`). That constant is public only from API 36.1, so ZAP sets the raw extra and still builds with SDK 35.
+   - Extra `android.requestPromotedOngoing = true` (`Notification.EXTRA_REQUEST_PROMOTED_ONGOING`). That constant is public only from API 36.1, so Svitlograph sets the raw extra and still builds with SDK 35.
    - `setOngoing(true)` and a content title.
    - No custom `RemoteViews` content view, no `setColorized(true)`, not a group summary, and the channel must not be `IMPORTANCE_MIN`.
    - On the phone, `NotificationManager.canPostPromotedNotifications()` was `true`, and the posted notification had `FLAG_PROMOTED_ONGOING`.
 2. **Samsung's gate for third-party apps.** The secure setting `enable_notification_nowbar_test` must be `1`. It is the developer option "Live notifications for all apps". With it at `0`, the notification shows as promoted, but SystemUI keeps `isPromotedState=false` and the Now Bar ignores it. With it at `1`, the status-bar chip and the Now Bar appear. It was switched on over USB on the owner's phone and left on. Samsung's own apps and an allowlist don't need it.
 3. **Content visible on the lock screen.** If the user set "Hide content" for the lock screen phone-wide (`lock_screen_allow_private_notifications = 0`), One UI redacts every notification, and the Now Bar shows only the app name.
    - The rule is in `NotificationLockscreenUserManagerImpl.getRedactionType()`. It ignores `VISIBILITY_PUBLIC` because of the rune `NOTI_LOCKSCREEN_ALWAYS_HIDE_SENSITIVE`.
-   - The fix is One UI's **per-app** setting, not the category: Settings → Notifications → App notifications → ZAP → the lock-screen menu "Default (Hide when locked) / **Show always** / Hide when locked" → Show always. It's stored as `appLockScreenVisibility=1` in the package's notification preferences (`dumpsys notification` → `AppSettings: dev.zgv2.zap … appLockScreenVisibility=1`). The channel itself stays at `mLockscreenVisibility=-1000`.
+   - The fix is One UI's **per-app** setting, not the category: Settings → Notifications → App notifications → Svitlograph → the lock-screen menu "Default (Hide when locked) / **Show always** / Hide when locked" → Show always. It's stored as `appLockScreenVisibility=1` in the package's notification preferences (`dumpsys notification` → `AppSettings: dev.zgv2.zap … appLockScreenVisibility=1`). The channel itself stays at `mLockscreenVisibility=-1000`.
    - The category's own "Lock screen" menu offers only "Hide content / Don't show notifications" while the phone-wide setting hides content. A channel can only restrict further, so it's the wrong place.
-   - An app can't set any of this itself. `NotificationChannel.setLockscreenVisibility(PUBLIC)` is ignored, and the per-app value isn't readable by the app. ZAP's checklist shows "?" for this item while content is hidden phone-wide, and its button opens ZAP's app notification page.
+   - An app can't set any of this itself. `NotificationChannel.setLockscreenVisibility(PUBLIC)` is ignored, and the per-app value isn't readable by the app. Svitlograph's checklist shows "?" for this item while content is hidden phone-wide, and its button opens Svitlograph's app notification page.
 
-ZAP's settings show a checklist of all of this, each item with a button to the right settings page:
+Svitlograph's settings show a checklist of all of this, each item with a button to the right settings page:
 - notifications allowed
 - Live Updates allowed
 - content shown on the lock screen
@@ -46,9 +46,9 @@ ZAP's settings show a checklist of all of this, each item with a button to the r
 ### What the pill shows (Samsung's fixed layout)
 
 - **Layout:** round icon on the left, then two left-aligned lines. Line 1 is the title, line 2 is the text (`android.ongoingActivityNoti.nowbarPrimaryInfo` / `nowbarSecondaryInfo`, or the title/text).
-- **Icon:** the app's launcher icon. With extra `android.showSmallIcon = true` it uses the notification's small icon instead (`nowbar_key_only_small_icon`). That's how ZAP shows a light bulb: filled when power is on, outline when off, lower half filled for "можливе". The size of the glyph inside its drawable sets how big it looks.
+- **Icon:** the app's launcher icon. With extra `android.showSmallIcon = true` it uses the notification's small icon instead (`nowbar_key_only_small_icon`). That's how Svitlograph shows a light bulb: filled when power is on, outline when off, lower half filled for "можливе". The size of the glyph inside its drawable sets how big it looks.
 - **Circle colour:** `android.ongoingActivityNoti.chipBgColor`. The same value also colours the status-bar chip.
-  - Bright lock screen: drawn as given. A transparent value (`0x00FFFFFF`) leaves only the bulb. ZAP 3.1 uses that.
+  - Bright lock screen: drawn as given. A transparent value (`0x00FFFFFF`) leaves only the bulb. Svitlograph 3.1 uses that.
   - AOD: `NowBarOngoingCardView.l0()` → `m05.q(color)` forces brightness to 0.6 and opacity to 0.6. Transparent or black therefore comes out grey, and red comes out dim red. The circle can't be removed on AOD.
 - **Live countdown:** possible through `chronometerRemoteView` + `nowbarChronometerPosition`, but it replaces the text: the pill shows only "1:23:37". A countdown next to the status isn't possible.
 - **Status-bar chip** (top left, phone unlocked): `chipExpandedText` (e.g. "Немає · 5.1"), `chipIcon`, `chipBgColor`.
@@ -116,8 +116,8 @@ One UI 9's lock-screen row (host `com.android.systemui`, hostId 2304, built by `
 ### How it looks
 
 - The slot is about 61 dp, a rounded square on a blurred background.
-- **Monotone:** One UI repaints everything in the lock-screen clock's colour (yellow on the owner's phone). States can only differ by alpha and fill, so ZAP draws everything in white into one bitmap.
-- **ZAP's design** (`LockRing`):
+- **Monotone:** One UI repaints everything in the lock-screen clock's colour (yellow on the owner's phone). States can only differ by alpha and fill, so Svitlograph draws everything in white into one bitmap.
+- **Svitlograph's design** (`LockRing`):
   - a 24 h ring with midnight at the top: power on opaque, possible outage 60%, off 25%
   - sections meet flush, with gaps only at midnight and around the "now" line (a radial tick, about 2 dp, cut out about 1.5 dp on each side)
   - a light bulb behind the centre: filled about 42% when on, outline about 16% when off or with no schedule, lower half filled for "можливе"
@@ -139,12 +139,12 @@ But on the owner's phone no third-party widgets show at all (not even Google's o
 - the provider list is cached once at plugin start, and the package-added handler throws its result away
 - the icon is null when the list is built in the SystemUI process, which drops every entry
 
-There's no app-side fix. ZAP uses One UI's own lock-screen row instead (section 2).
+There's no app-side fix. Svitlograph uses One UI's own lock-screen row instead (section 2).
 
 ---
 
 ## 4. Settings changed on the owner's phone
 
-- `secure enable_notification_nowbar_test = 1`: left on, because ZAP's Now Bar needs it.
-- "Show always" (per-app lock-screen content) for ZAP, set by the owner on ZAP's app notification page. ZAP's checklist links straight to that page.
+- `secure enable_notification_nowbar_test = 1`: left on, because Svitlograph's Now Bar needs it.
+- "Show always" (per-app lock-screen content) for Svitlograph, set by the owner on Svitlograph's app notification page. Svitlograph's checklist links straight to that page.
 - The test app and its widgets were removed. Its pictures in Pictures/ZAP-designs were deleted. The decompiled Samsung code was deleted from the Mac.

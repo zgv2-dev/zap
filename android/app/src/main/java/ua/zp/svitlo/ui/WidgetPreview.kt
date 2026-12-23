@@ -84,7 +84,7 @@ fun PinWidgetButton(modifier: Modifier = Modifier) {
     val pin = { mgr.requestPinAppWidget(provider, null, ua.zp.svitlo.widget.PinnedReceiver.callback(ctx)); Unit }
     when {
         !mgr.isRequestPinAppWidgetSupported -> Text(
-            "Щоб додати віджет, утримуйте палець на порожньому місці головного екрана → Віджети → ZAP.",
+            "Щоб додати віджет, утримуйте палець на порожньому місці головного екрана → Віджети → Світлограф.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier.padding(horizontal = 8.dp),
         )

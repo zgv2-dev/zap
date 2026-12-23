@@ -76,7 +76,7 @@ private fun Content(s: Settings, places: List<Place>, p: Palette, style: WidgetS
         .background(androidx.glance.color.ColorProvider(day = Color.Transparent, night = Color.Transparent))
         .clickable(actionStartActivity<MainActivity>())
     val content = @Composable {
-        if (places.isEmpty()) Message("Вкажіть адресу в застосунку ZAP", p)
+        if (places.isEmpty()) Message("Вкажіть адресу в застосунку Світлограф", p)
         else Blocks(s, places, p, style, now)
     }
     Box(root) {
