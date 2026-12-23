@@ -19,7 +19,7 @@ fetch('/api/android/latest.json', { cache: 'no-store' })
   .then((r) => r.json())
   .then(({ versionName, apk }: { versionName: string; apk: string }) => {
     $<HTMLAnchorElement>('android').href = `/api/android/${encodeURIComponent(apk)}`;
-    $('android-version').textContent = `Завантажити APK · ${versionName}`;
+    $('android-version').textContent = `Версія ${versionName}. `;
   })
   .catch(() => {});
 
@@ -50,24 +50,88 @@ const slots = (off: Interval[]) => {
   return s;
 };
 
+// ---- 24-hour ring ------------------------------------------------------------------------
+
+const SVG = 'http://www.w3.org/2000/svg';
+const svg = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string) => {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text) node.textContent = text;
+  return node;
+};
+const polar = (minutes: number, r: number) => {
+  const a = (minutes / 1440) * 2 * Math.PI;
+  return [200 + r * Math.sin(a), 200 - r * Math.cos(a)] as const;
+};
+const arc = (from: number, to: number, r: number) => {
+  const [x0, y0] = polar(from, r);
+  const [x1, y1] = polar(to, r);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${to - from > 720 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+};
+const hhmm = (slot: number) => `${String(Math.floor(slot / 2)).padStart(2, '0')}:${slot % 2 ? '30' : '00'}`;
+
+/** Runs of equal half-hour slots: [startSlot, endSlot, off]. */
+const runs = (s: boolean[]) => {
+  const out: [number, number, boolean][] = [];
+  s.forEach((off, i) => (out.at(-1)?.[2] === off ? (out.at(-1)![1] = i + 1) : out.push([i, i + 1, off])));
+  return out;
+};
+
+/** Draws today on the ring; `s` is undefined when no queue is chosen yet. */
+function drawRing(minutes: number, dateLabel: string, s?: boolean[], status?: { off: boolean; until: string }) {
+  const ring = $('ring') as unknown as SVGSVGElement;
+  const nodes: SVGElement[] = [];
+  const gap = 6; // minutes of gap between runs
+  const parts = s ? runs(s) : [];
+  if (parts.length > 1) {
+    for (const [a, b, off] of parts) nodes.push(svg('path', { d: arc(a * 30 + gap, b * 30 - gap, 160), class: `arc ${off ? 'off' : 'on'}` }));
+  } else {
+    const state = parts.length ? (parts[0][2] ? 'off' : 'on') : 'track';
+    nodes.push(svg('circle', { cx: 200, cy: 200, r: 160, class: `arc ${state}` }));
+  }
+  for (let h = 0; h < 24; h += 3) {
+    const [x, y] = polar(h * 60, 126);
+    nodes.push(svg('text', { x: x.toFixed(1), y: (y + 5).toFixed(1), class: 'h' }, String(h).padStart(2, '0')));
+  }
+  const [x1, y1] = polar(minutes, 136);
+  const [x2, y2] = polar(minutes, 190);
+  nodes.push(svg('line', { x1, y1, x2, y2, class: 'hand' }));
+  const time = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+  nodes.push(svg('text', { x: 200, y: status ? 196 : 206, class: 'c1' }, time));
+  if (status) {
+    nodes.push(svg('text', { x: 200, y: 228, class: `c2${status.off ? ' off' : ''}` }, `${status.off ? 'Світла немає' : 'Світло є'} ${status.until}`));
+    nodes.push(svg('text', { x: 200, y: 252, class: 'c3' }, `черга ${queue}`));
+  } else {
+    nodes.push(svg('text', { x: 200, y: 238, class: 'c3' }, dateLabel));
+  }
+  ring.replaceChildren(...nodes);
+  ring.setAttribute('aria-label', status ? `Зараз ${time}. ${status.off ? 'Світла немає' : 'Світло є'} ${status.until}, черга ${queue}` : `Зараз ${time}, ${dateLabel}`);
+}
+
 // ---- Schedule -----------------------------------------------------------------------------
 
 let queue = new URLSearchParams(location.search).get('queue') ?? localStorage.getItem('zap.queue') ?? '';
 
 async function showSchedule() {
   const result = $('result');
+  const now = kyivParts();
+  const todayLabel = new Date().toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Kyiv' });
   for (const b of $('queues').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.textContent === queue));
-  if (!queue) { result.replaceChildren(el('p', { className: 'muted' }, 'Знайдіть адресу або оберіть чергу.')); return; }
+  if (!queue) {
+    drawRing(now.minutes, todayLabel);
+    result.replaceChildren(el('p', { className: 'muted' }, 'Знайдіть адресу або оберіть чергу, щоб побачити графік.'));
+    return;
+  }
   let data: ScheduleResponse;
   try {
     const res = await fetch(`/api/v1/schedule?queue=${encodeURIComponent(queue)}`);
     if (!res.ok) throw new Error(String(res.status));
     data = await res.json();
   } catch {
+    drawRing(now.minutes, todayLabel);
     result.replaceChildren(el('p', { className: 'muted' }, 'Не вдалося завантажити графік. Спробуйте за хвилину.'));
     return;
   }
-  const now = kyivParts();
   const days = data.days.filter((d) => d.date >= now.date);
   const today = days.find((d) => d.date === now.date);
   const nodes: Node[] = [];
@@ -77,18 +141,27 @@ async function showSchedule() {
     const i = Math.floor(now.minutes / 30);
     let j = i;
     while (j < 48 && s[j] === s[i]) j++;
-    const until = j >= 48 ? 'до кінця доби' : `до ${String(Math.floor(j / 2)).padStart(2, '0')}:${j % 2 ? '30' : '00'}`;
+    const until = j >= 48 ? 'до кінця доби' : `до ${hhmm(j)}`;
+    let k = j;
+    while (k < 48 && s[k] === s[j]) k++;
+    const next = j >= 48 ? '' : `Далі ${s[j] ? 'без світла' : 'світло'} з ${hhmm(j)} до ${k >= 48 ? '24:00' : hhmm(k)}`;
+    drawRing(now.minutes, todayLabel, s, { off: s[i], until });
     nodes.push(el('div', { className: `status${s[i] ? ' off' : ''}` },
-      el('strong', {}, s[i] ? 'Світла немає' : 'Світло є'), el('span', {}, `${until} · черга ${queue}`)));
+      el('strong', {}, `${s[i] ? 'Світла немає' : 'Світло є'} ${until}`), el('span', {}, next || `Черга ${queue}`)));
+  } else {
+    drawRing(now.minutes, todayLabel);
   }
   for (const d of days) {
     const off = d.queues[queue] ?? [];
-    const s = slots(off);
     const [name, label] = dayName(d.date, now.date);
-    const bar = el('div', { className: 'bar' }, ...s.map((o) => el('div', { className: `seg${o ? ' off' : ''}` })));
+    const bar = el('div', { className: 'bar' }, ...runs(slots(off)).map(([a, b, o]) => {
+      const seg = el('div', { className: `seg${o ? ' off' : ''}` });
+      seg.style.flex = String(b - a);
+      return seg;
+    }));
     if (d.date === now.date) {
       const marker = el('div', { className: 'now' });
-      marker.style.left = `calc(${(now.minutes / 1440) * 100}% - 2.5px)`;
+      marker.style.left = `calc(${(now.minutes / 1440) * 100}% - 1.5px)`;
       bar.append(marker);
     }
     nodes.push(el('div', { className: 'day' },
