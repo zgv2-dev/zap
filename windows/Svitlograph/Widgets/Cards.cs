@@ -59,7 +59,11 @@ public static class Cards
         ["type"] = "Column", ["width"] = width, ["items"] = new JsonArray(items), ["verticalContentAlignment"] = "center",
     };
 
-    public static string Title(SavedAddress a) => $"Світлограф · {a.Title}";
+    /// The board already shows "Світлограф" in its own header, so the card names only the address.
+    public static string Title(SavedAddress a) => a.Title;
+
+    /// The queue badge, left out when the title is already "Черга 3.1".
+    static string Badge(SavedAddress a) => a.Name.Length == 0 && a.Place.Length == 0 ? "" : a.Queue;
 
     /// The status card for one address. The widget is offered in the small size only: medium and large
     /// left a third to a half of the card empty. A widget still placed at an old size gets the same card,
@@ -82,7 +86,7 @@ public static class Cards
 
         var header = Columns(
             Column("stretch", Text(Title(a), p, "small", subtle: true, wrap: false, on: bg)),
-            Column("auto", Text(a.Queue, p, "small", "bolder", on: bg)));
+            Column("auto", Text(Badge(a), p, "small", "bolder", on: bg)));
         var state = Text(st.Label, p, "large", "bolder", spacing: "small", wrap: false, on: bg);
         var subline = Text(sub, p, "small", spacing: "none", maxLines: 2, on: bg);
         var todayBar = Image(BarImage.DataUri(s?.TodayOf(now), p, now, bg, 260, 12), "Сьогодні", "medium");
@@ -112,8 +116,7 @@ public static class Cards
     public static string Message(string title, string text, Pal p, string verb, string? size = null)
     {
         var card = Card(p.Card,
-            Text("Світлограф", p, "small", subtle: true, on: p.Card),
-            Text(title, p, "medium", "bolder", spacing: "small", on: p.Card),
+            Text(title, p, "medium", "bolder", on: p.Card),
             Text(text, p, "small", on: p.Card));
         card["selectAction"] = Execute(verb);
         return Fill(card, size).ToJsonString();

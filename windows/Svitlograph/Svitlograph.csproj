@@ -40,8 +40,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\**\*.png" />
-    <Content Include="Assets\app.ico" />
+    <!-- Copied next to the exe as well: the dev build is registered from bin, and the Widgets picker
+         reads the widget icon and preview from there (without them it showed a blank entry). -->
+    <Content Include="Assets\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Public\**" />
     <AppxManifest Include="Package.appxmanifest" SubType="Designer" />
   </ItemGroup>

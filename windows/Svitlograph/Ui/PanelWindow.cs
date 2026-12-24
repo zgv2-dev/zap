@@ -72,8 +72,10 @@ public sealed class PanelWindow : PopupWindow
             var s = D.ScheduleFor(a);
             var st = s?.Status(now) ?? NowStatus.None;
             body.Children.Add(Hero(p, a, st, now, s != null));
-            body.Children.Add(DayCard(p, "Сьогодні", Kyiv.Today(now), s?.TodayOf(now), now));
-            body.Children.Add(DayCard(p, "Завтра", Kyiv.Today(now).AddDays(1), s?.TomorrowOf(now), null));
+            // The hero already says "відключень не заплановано" when nothing changes in the known schedule: say it once.
+            bool heroSaysNone = st.Power == Power.On && st.ChangesAt is null;
+            body.Children.Add(DayCard(p, "Сьогодні", Kyiv.Today(now), s?.TodayOf(now), now, heroSaysNone));
+            body.Children.Add(DayCard(p, "Завтра", Kyiv.Today(now).AddDays(1), s?.TomorrowOf(now), null, heroSaysNone));
             body.Children.Add(NotifyRow(p));
         }
         body.Children.Add(Footer(p, now));
@@ -148,7 +150,7 @@ public sealed class PanelWindow : PopupWindow
         return card;
     }
 
-    static FrameworkElement DayCard(Pal p, string name, DateTime date, DaySchedule? day, DateTimeOffset? now)
+    static FrameworkElement DayCard(Pal p, string name, DateTime date, DaySchedule? day, DateTimeOffset? now, bool heroSaysNone)
     {
         var head = U.Cols("*,a", U.T(name, 13.5, p.On, U.Bold), U.T(Texts.DayTitle(date), 12, p.OnVariant));
         var col = new StackPanel();
@@ -166,7 +168,7 @@ public sealed class PanelWindow : PopupWindow
             col.Children.Add(bar);
             col.Children.Add(Ticks(p));
             if (day.OffIntervals().Count > 0) col.Children.Add(BarView.Chips(day, p, now, p.Card));
-            else col.Children.Add(U.T("Відключень не заплановано", 12.5, p.OnVariant));
+            else if (!heroSaysNone) col.Children.Add(U.T("Відключень не заплановано", 12.5, p.OnVariant));
         }
         var card = U.Card(col, p.Card, new Thickness(14, 12, 14, 12));
         AutomationProperties.SetName(card, name);

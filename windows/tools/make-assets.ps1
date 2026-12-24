@@ -27,13 +27,23 @@ function Save-Png([int]$w, [int]$h, [string]$name, [double]$fill = 1.0, [switch]
     $bmp.Dispose()
 }
 
-Save-Png 150 150 "Square150x150Logo.png" 0.8 -Rounded
-Save-Png 44 44 "Square44x44Logo.png" 1.0 -Rounded
-Save-Png 44 44 "Square44x44Logo.targetsize-44_altform-unplated.png" 1.0 -Rounded
-Save-Png 310 150 "Wide310x150Logo.png" 0.8 -Rounded
-Save-Png 50 50 "StoreLogo.png" 1.0 -Rounded
-Save-Png 300 300 "WidgetScreenshot.png" 0.9 -Rounded
-
+# Every scale and target size Windows asks for, so Start, search, the taskbar, Alt+Tab, Settings,
+# notifications and the Widgets picker each find a sharp icon. Old unqualified files are removed:
+# MRT cannot have both "X.png" and "X.scale-100.png".
+Get-ChildItem $out -Filter *.png | Where-Object Name -ne "WidgetScreenshot.png" | Remove-Item
+foreach ($sc in 100, 125, 150, 200, 400) {
+    $k = $sc / 100
+    Save-Png ([int](150*$k)) ([int](150*$k)) "Square150x150Logo.scale-$sc.png" 0.8 -Rounded
+    Save-Png ([int](44*$k)) ([int](44*$k)) "Square44x44Logo.scale-$sc.png" 1.0 -Rounded
+    Save-Png ([int](310*$k)) ([int](150*$k)) "Wide310x150Logo.scale-$sc.png" 0.8 -Rounded
+    Save-Png ([int](50*$k)) ([int](50*$k)) "StoreLogo.scale-$sc.png" 1.0 -Rounded
+}
+foreach ($ts in 16, 20, 24, 30, 32, 36, 40, 44, 48, 60, 64, 72, 80, 96, 256) {
+    Save-Png $ts $ts "Square44x44Logo.targetsize-$ts.png" 1.0 -Rounded
+    Save-Png $ts $ts "Square44x44Logo.targetsize-${ts}_altform-unplated.png" 1.0 -Rounded
+    Save-Png $ts $ts "Square44x44Logo.targetsize-${ts}_altform-lightunplated.png" 1.0 -Rounded
+}
+# The Widgets picker preview (WidgetScreenshot.png) is a real screenshot of the small widget: not made here.
 # app.ico: PNG-compressed entries
 $sizes = 16, 24, 32, 48, 64, 256
 $pngs = foreach ($z in $sizes) {
