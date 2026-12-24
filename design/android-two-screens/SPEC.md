@@ -36,8 +36,9 @@ Bottom sheet: street field with suggestions, then house field with a grid of num
 The sheet's bottom corners are square and it sits flush on the keyboard while the keyboard is open.
 
 ## Віджет
+0. The same address button as on Графік at the top (same component, same list, same selection), so it is clear whose widget this is.
 1. Preview: the real widget on its gradient frame (existing WidgetPreview), with "Додати на головний екран" inside the frame, under the widget.
-   Hidden when a widget is already placed. Where pinning is not supported, keep the existing hint text inside the frame.
+   Hidden when the SELECTED address already has a widget (see "One widget per address"). Where pinning is not supported, keep the existing hint text inside the frame.
    After a widget is added: widget-added.mp4 (card bounce, one light ring, button becomes "Додано" with a tick that draws itself, then the
    button leaves and the frame closes up). The confirmation window in the video is Android's own; do not build it. If the user cancels, nothing changes.
 2. Background choice, font, exact updates (no explanation text under the background choice).
@@ -48,3 +49,18 @@ The sheet's bottom corners are square and it sits flush on the keyboard while th
    Suggested way: record the old screen into a GraphicsLayer/bitmap, switch the theme, draw the old picture on top with a growing circular hole.
    A second tap mid-animation must not break it. Keep changing the launcher icon only after the app is left.
 4. Version and "Перевірити оновлення".
+
+## One widget per address (DEV, 2026-12-24)
+Each address has its own widget. If address A has a widget and the user switches to B, which has none, "Додати на головний екран" appears again.
+- The selected address is one shared value for both screens. The preview on Віджет shows the selected address.
+- Button hidden only if a placed widget (PlacedWidgets) is bound to the selected address in Prefs.widgetPlaces. Re-check on address switch,
+  resume, and widget add/remove. Switching address must not play the "added" animation; just animate the button in or out.
+- Pinning from the button: pass the selected Place.id through PinnedReceiver.callback and, on success, call setWidgetPlace(newId, placeId),
+  then redraw. Take the id from the callback, not from the selection at that later moment. Only then play the "added" animation.
+- Adding from the launcher keeps the existing address chooser and binding.
+- Upgrade: placed widgets without a binding show the first saved address today. Bind them to it once, so switching or reordering never changes them.
+- Switching the address in the app never changes any placed widget.
+- Deleted address: its widget must not silently turn into another address's widget. Show "Адресу видалено. Торкніться, щоб вибрати іншу"; a tap
+  opens the address chooser for that widget. "Скасувати" restores the address with the same Place.id, so its widget comes back by itself.
+- Drop the binding when a widget is removed from the home screen.
+- Background, font and theme stay shared by all widgets. The round lock screen widget keeps its current behaviour.
