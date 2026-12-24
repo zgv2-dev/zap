@@ -339,9 +339,7 @@ public sealed class App : Application, IXamlMetadataProvider
                 // Exercises the restart path with the error WinUI raises when a render fails.
                 app._panel.TestFailure();
                 break;
-#endif
             case "debug-reload": D.ReloadDebug(); _ = D.RefreshAsync(); break;
-#if DEBUG
             case "dump-icons":
                 // Every tray state at 16/24/32 px on a light and a dark taskbar, for review.
                 var dir = Store.PathOf("icons"); Directory.CreateDirectory(dir);
