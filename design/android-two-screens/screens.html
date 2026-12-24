@@ -1,0 +1,216 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--primary:#EE9A62;--onp:#3A1A05;--pc:#FFD9BE;--onpc:#4A2208;--sc:#FCE7A8;--onsc:#3E2E00;--surface:#FFF7F0;--card:#FBEDE1;--high:#F6E4D5;--hh:#F0DCCB;--on:#3A2A20;--onv:#7A6557;--out:#B8A291;--ec:#F9D2D2;--bar:#F4A06B;--maybe:#F7CFA6;--wall:linear-gradient(160deg,#F9C9A6,#F3B7B0 45%,#E7C9E4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans",sans-serif;background:#2a211c;color:var(--on);display:flex;gap:36px;padding:32px;align-items:flex-start}
+.col{width:400px}
+.tag{font-size:17px;font-weight:750;color:#fff;margin:0 6px 6px}
+.tag i{display:block;font-style:normal;font-weight:500;font-size:13.5px;color:#d9c7bb;margin-top:5px;line-height:1.4}
+.phone{background:var(--surface);border-radius:36px;overflow:hidden;position:relative;margin-top:14px;border:8px solid #111}
+.sb{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600}
+.in{padding:4px 12px 96px;display:flex;flex-direction:column;gap:12px}
+.hdr{display:flex;align-items:center;padding:8px 4px 0}
+.wm{font-size:24px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+.bolt{width:26px;height:26px;border-radius:9px;background:var(--z,#F2B544);display:grid;place-items:center;font-size:15px}
+.ib{margin-left:auto;width:48px;height:48px;border-radius:16px;background:var(--pc);display:grid;place-items:center;font-size:20px;color:var(--onpc)}
+.chips{display:flex;gap:8px;padding:0 2px;overflow:hidden}
+.chip{flex:none;height:36px;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border:1.5px solid var(--out);color:var(--onv)}
+.chip.on{background:var(--sc);border-color:var(--sc);color:var(--onsc)}
+.chip.add{padding:0 12px;font-size:18px}
+.hero{background:var(--pc);border-radius:32px;padding:22px 22px 20px;color:var(--onpc)}
+.hero .k{font-size:13px;font-weight:700;letter-spacing:.6px;opacity:.75}
+.hero .big{font-size:40px;font-weight:850;letter-spacing:-1px;margin-top:4px}
+.hero .s{font-size:17px;font-weight:600;margin-top:2px}
+.hero .cd{display:inline-flex;margin-top:14px;background:#fff8;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:650}
+.sec{background:var(--card);border-radius:28px;padding:18px 16px}
+.lbl{font-size:12.5px;font-weight:750;letter-spacing:.9px;color:var(--onv);margin-bottom:12px;text-transform:uppercase}
+.dr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.dr b{font-size:16px}.dr span{font-size:13.5px;color:var(--onv)}
+.bar{height:22px;border-radius:11px;display:flex;gap:2px;position:relative;overflow:visible}
+.bar u{display:block;height:100%;border-radius:6px}
+.bar u:first-child{border-radius:11px 6px 6px 11px}.bar u:last-child{border-radius:6px 11px 11px 6px}
+.now{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--on)}
+.tk{display:flex;justify-content:space-between;font-size:11px;color:var(--onv);margin:5px 2px 14px}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--onv)}.lg span{display:flex;align-items:center;gap:6px}.lg u{width:12px;height:12px;border-radius:4px;display:block}
+.ol{display:flex;flex-direction:column;gap:2px}
+.ot{background:var(--card);padding:13px 16px;display:flex;align-items:center;gap:14px;border-radius:6px}
+.ot:first-child{border-radius:24px 24px 6px 6px}.ot:last-child{border-radius:6px 6px 24px 24px}
+.ot .ic{width:44px;height:44px;border-radius:14px;background:var(--high);display:grid;place-items:center;font-size:19px}
+.ot .ic.hl{background:var(--sc);border-radius:40%}
+.ot .t{flex:1}.ot .t b{display:block;font-size:16px}.ot .t s{text-decoration:none;font-size:13px;color:var(--onv)}
+.ot em{font-style:normal;font-size:13px;font-weight:600;color:var(--onv)}
+.ot.past{opacity:.5}
+.row{display:flex;align-items:center;min-height:52px;gap:12px}
+.row .t{flex:1}.row .t b{display:block;font-size:15.5px;font-weight:600}.row .t s{text-decoration:none;font-size:12.5px;color:var(--onv);display:block;margin-top:2px;line-height:1.35}
+.row .v{font-size:14px;color:var(--onv)}
+.addr{background:var(--high);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.addr b{font-size:15px;display:block}.addr s{text-decoration:none;font-size:12.5px;color:var(--onv)}
+.addr .x{margin-left:auto;color:var(--onv)}
+.field{border:1.5px solid var(--out);border-radius:16px;padding:14px;font-size:15px;color:var(--onv);margin-top:8px}
+.note{font-size:12px;color:var(--onv);padding:0 8px;line-height:1.45}
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;background:var(--high);display:flex;justify-content:space-around;align-items:center;padding-bottom:6px}
+.nv{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:650;color:var(--onv)}
+.nv i{font-style:normal;width:64px;height:32px;border-radius:16px;display:grid;place-items:center;font-size:18px}
+.nv.on{color:var(--on)}.nv.on i{background:var(--sc)}
+.pv{border-radius:32px;padding:26px 18px;background:var(--wall)}
+.w{color:#3A2A20;padding:4px 6px}
+.w b{font-size:26px;font-weight:850;letter-spacing:-.6px;display:block}
+.w s{text-decoration:none;font-size:14px;font-weight:600;display:block;margin-top:2px;opacity:.8}
+.w .bar{height:14px;margin-top:12px}
+.pvc{font-size:12px;color:#5a4030;text-align:center;margin-top:14px;font-weight:600}
+.btn{height:52px;border-radius:26px;background:var(--primary);color:var(--onp);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750;font-size:15.5px}
+.seg{display:flex;gap:2px}
+.seg div{flex:1;height:46px;background:var(--hh);display:grid;place-items:center;font-size:14px;font-weight:600;border-radius:8px}
+.seg div:first-child{border-radius:23px 8px 8px 23px}.seg div:last-child{border-radius:8px 23px 23px 8px}
+.seg .on{background:var(--sc);color:var(--onsc);border-radius:23px!important}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--primary);position:relative}.sw:after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--high);border-radius:20px;padding:6px 6px 10px;border:2.5px solid transparent}
+.tile.sel{border-color:var(--primary)}
+.tile .n{font-size:13px;font-weight:650;margin:8px 6px 0}
+.mw{border-radius:14px;padding:9px 10px}
+.mw b{display:block;font-size:12.5px;font-weight:800}.mw .mb{display:flex;gap:2px;height:7px;margin-top:7px}.mw .mb u{display:block;border-radius:3px}
+.more{text-align:center;font-size:14px;font-weight:650;color:var(--onpc);margin-top:12px}
+
+.nav{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;height:64px;padding:8px;border-radius:32px;background:color-mix(in srgb,var(--high) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 6px 24px #3a2a2033,0 0 0 1px #3a2a2014;display:flex;gap:10px;justify-content:center}
+.nv{width:84px;height:48px;border-radius:24px;display:grid;place-items:center;color:var(--onv)}
+.nv.on{background:var(--hh);color:var(--on)}
+.nv svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fade{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--surface) 70%)}
+.hero .q{float:right;font-size:13px;font-weight:700;opacity:.7;margin-top:4px}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.tm{font-size:13px;font-weight:650;padding:6px 10px;border-radius:10px;background:var(--high)}
+.tm.mb{background:var(--maybe)}.tm.past{opacity:.45;text-decoration:line-through}
+.chip.add{border-style:dashed}
+.th{height:44px;border-radius:12px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end}
+.th .mb{display:flex;gap:2px;height:10px}.th .mb u{display:block;border-radius:3px}
+
+.pv2{border-radius:30px;padding:14px;background:var(--wall)}
+.wc{background:var(--card);border-radius:24px;padding:18px 18px 16px;font-family:Montserrat,"Noto Sans",sans-serif;color:var(--on)}
+.wc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.wc b{font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.wc s{display:block;text-decoration:none;font-size:15px;font-weight:500;color:var(--onv);margin-top:6px}
+.ck{width:58px;height:58px;display:grid;place-items:center;font-weight:900;font-size:17px;background:var(--hh);clip-path:polygon(50% 0%,63% 6%,78% 5%,86% 18%,97% 27%,95% 42%,100% 55%,92% 67%,90% 82%,76% 88%,64% 99%,50% 95%,36% 99%,24% 88%,10% 82%,8% 67%,0% 55%,5% 42%,3% 27%,14% 18%,22% 5%,37% 6%)}
+.wb{display:flex;gap:4px;height:26px;margin:22px 0 16px;position:relative;align-items:center}
+.wb u{display:block;height:100%;border-radius:8px}
+.wb .l{background:var(--bar)}.wb .o{background:var(--hh);background-image:repeating-linear-gradient(135deg,transparent 0 5px,#3a2a2040 5px 7px)}
+.wb .nl{width:4px;height:34px;border-radius:2px;background:var(--on);flex:none}
+.wf{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;color:var(--onv)}
+.wf span{background:var(--ec);color:#7a1d22;padding:6px 12px;border-radius:14px;font-size:14px}
+
+body{flex-wrap:wrap;width:1780px}
+.row2{width:100%;display:flex;gap:28px;align-items:flex-start}
+.c2{width:400px}
+.ph2{height:820px}
+.scrim{position:absolute;inset:0;background:#3a2a2066}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 16px 20px}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--out);margin:0 auto 14px}
+.sh{font-size:20px;font-weight:800;margin:0 4px 12px}
+.inp{border:2px solid var(--primary);border-radius:16px;padding:13px 14px;font-size:16px;display:flex;justify-content:space-between;margin-bottom:8px}
+.inp.done{border:1.5px solid var(--out);color:var(--onv)}
+.inp i{font-style:normal;color:var(--onv);font-size:13px}
+.inp .cur{border-right:2px solid var(--on);padding-right:1px}
+.sug{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.sug div{background:var(--card);padding:13px 14px;font-size:15px;border-radius:6px}
+.sug div:first-child{border-radius:18px 18px 6px 6px}.sug div:last-child{border-radius:6px 6px 18px 18px}
+.sug b{font-weight:800}
+.hs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.hs div{background:var(--card);height:44px;border-radius:12px;display:grid;place-items:center;font-weight:650;font-size:15px}
+.hs .on{background:var(--sc);color:var(--onsc)}
+.link{text-align:center;font-weight:700;color:var(--onpc);font-size:14.5px;padding:10px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:230px;background:#e9ddd2;display:grid;grid-template-rows:repeat(4,1fr);gap:6px;padding:10px 6px}
+.kb div{display:flex;gap:5px}.kb u{flex:1;background:#fbf4ee;border-radius:6px;display:grid;place-items:center;font-size:15px;text-decoration:none}
+.qg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:10px}
+.qg div{background:var(--card);height:46px;border-radius:8px;display:grid;place-items:center;font-weight:700}
+.qg .on{background:var(--primary);color:var(--onp);border-radius:23px}
+.snack{position:absolute;left:14px;right:14px;bottom:100px;background:#3A2A20;color:#FFF7F0;border-radius:14px;padding:14px 16px;font-size:14.5px;display:flex;justify-content:space-between}
+.snack b{color:var(--primary)}
+.menu{position:absolute;background:var(--surface);border-radius:16px;box-shadow:0 8px 28px #3a2a2040;padding:6px;min-width:190px}
+.menu div{padding:12px 14px;font-size:15px;border-radius:10px}
+.found{background:var(--sc);border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--onsc);margin-bottom:10px}
+.step{display:inline-block;background:var(--primary);color:var(--onp);border-radius:10px;padding:1px 8px;margin-right:6px;font-size:13px}
+
+.ab{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 12px;border-radius:22px;background:var(--high);font-size:15.5px;font-weight:650;align-self:flex-start;margin-left:2px}
+.ab .pin{color:var(--primary);font-size:16px}.ab .car{color:var(--onv);font-size:13px;margin-left:2px}
+.dd{position:absolute;left:14px;top:132px;width:310px;background:var(--surface);border-radius:22px;box-shadow:0 10px 36px #3a2a2047,0 0 0 1px #3a2a2012;padding:8px}
+.dd .it{display:flex;align-items:center;gap:12px;padding:10px 8px 10px 12px;border-radius:14px}
+.dd .it.on{background:var(--sc);color:var(--onsc)}
+.dd .it .t{flex:1}.dd .it b{display:block;font-size:15px}.dd .it s{text-decoration:none;font-size:12.5px;color:var(--onv)}
+.dd .it.on s{color:var(--onsc);opacity:.75}
+.dd .del{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;color:var(--onv);font-size:15px}
+.dd .ck2{width:18px;font-weight:900}
+.dd hr{border:0;height:1px;background:var(--hh);margin:6px 8px}
+.dd .addb{display:flex;align-items:center;gap:10px;padding:12px;font-weight:700;color:var(--onpc);border-radius:14px}
+.pvadd{margin:12px auto 0;width:max-content;padding:0 20px;height:44px;border-radius:22px;background:#FFF7F0e6;color:var(--onpc);font-weight:750;font-size:15px;display:flex;align-items:center;box-shadow:0 2px 10px #3a2a2026}
+
+.ic{display:block;flex:none}
+.bolt{background:none!important;color:#F2B544}
+.ab{gap:6px}.ab .pin,.ab .car{color:var(--onv)}
+.scrim2{position:absolute;inset:0;z-index:2;background:#3a2a2040}
+.dd2{position:absolute;z-index:3;left:12px;right:12px;top:78px;background:var(--surface);border-radius:28px;box-shadow:0 12px 40px #3a2a2040;padding:6px 10px 10px}
+.dd2 .hd{display:flex;align-items:center;gap:6px;height:48px;padding:0 8px;font-size:15.5px;font-weight:650;color:var(--onv)}
+.dd2 .hd .sp{flex:1}
+.seglist{display:flex;flex-direction:column;gap:2px}
+.ai{display:flex;align-items:center;gap:14px;background:var(--card);padding:12px 8px 12px 14px;border-radius:6px}
+.ai:first-child{border-radius:22px 22px 6px 6px}.ai:last-child{border-radius:6px 6px 22px 22px}
+.ai .lead{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;background:var(--high);color:var(--onv)}
+.ai.on .lead{background:var(--primary);color:var(--onp)}
+.ai .t{flex:1}.ai b{display:block;font-size:15.5px}.ai s{text-decoration:none;font-size:13px;color:var(--onv)}
+.ai .tb{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--onv)}
+.addrow{margin-top:10px;height:52px;border-radius:26px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:750;font-size:15px}
+.seg .on{gap:6px;display:flex!important;align-items:center;justify-content:center}
+.ai .tb{background:var(--high);width:44px;height:44px;border-radius:22px}
+.ai{border-radius:10px}.ai:first-child{border-radius:26px 26px 10px 10px}.ai:last-child{border-radius:10px 10px 26px 26px}
+.ai .lead{width:44px;height:44px;border-radius:22px}
+.dd2{border-radius:34px;padding:8px 10px 12px}
+.addrow{height:56px;border-radius:28px}
+.ab{height:46px;border-radius:23px}
+.pvadd{background:color-mix(in srgb,var(--surface) 90%,transparent)}
+.wf span{color:var(--onec,#4A1418)}
+.wb .o{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--on) 25%,transparent) 5px 7px)}
+</style></head><body>
+<div class="row2">
+<div class="c2"><div class="tag">1 · Графік<i>Відкривається першим. Адреса лише на кнопці, черга й «ще скільки» лише в картці «зараз», точний час — під смугою.</i></div><div class="phone "><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in"><div class="hdr" style="padding-bottom:2px"><div class="wm" style="font-size:20px"><span class="bolt"><svg class="ic" viewBox="0 0 24 24" style="width:23.0px;height:23.0px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M13 3.500L5.500 13.500H11L10.500 20.500l8-10H13z"/></svg></span>Світлограф</div></div><div class="ab"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Соборна, 120<span class="car"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10c1.500 1.800 3.500 4 5 4s3.500-2.200 5-4"/></svg></span></div><div class="hero"><div class="q">черга 3.1</div><div class="k">ЗАРАЗ</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div class="sec"><div class="dr"><b>Сьогодні</b><span>чт, 24 грудня</span></div><div class="bar b1"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm past">06:00–09:00</span><span class="tm">17:00–20:30</span><span class="tm mb">20:30–21:00 можливе</span></div></div><div class="sec"><div class="dr"><b>Завтра</b><span>пт, 25 грудня</span></div><div class="bar b2"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm">09:00–12:00</span><span class="tm">18:30–21:30</span></div></div><div class="note">Дані: планові графіки АТ «Запоріжжяобленерго». Аварійні відключення не враховуються.</div></div><div class="fade"></div><div class="nav"><div class="nv on"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="nv "><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="10" rx="3"/><path d="M6 18h12M9 21h6"/></svg></div></div></div></div>
+<div class="c2"><div class="tag">2 · Віджет<i>Прев’ю — справжній віджет у рамці зі шпалер, як зараз. Теми — лише кольорами.</i></div><div class="phone "><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in" style="padding-top:12px"><div class="pv2"><div class="wc"><div class="top"><div><b>Світло є</b><s>до 17:00 · ще 4 год 14 хв</s></div><div class="ck">3.1</div></div>
+<div class="wb"><u class="l" style="flex:16;border-radius:13px 6px 6px 13px"></u><i class="nl"></i><u class="o" style="flex:3.5"></u><u class="l" style="flex:4;border-radius:6px 13px 13px 6px"></u></div>
+<div class="wf">Без світла <span>17:00–20:30</span></div></div><div class="pvadd"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5.500v13M5.500 12h13"/></svg>&nbsp;Додати на головний екран</div></div>
+ <div class="sec"><div class="seg"><div class="on"><svg class="ic" viewBox="0 0 24 24" style="width:17.0px;height:17.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5.500 12.500l4 4 9-9"/></svg>Без фону</div><div>Затемнення</div><div>Картка</div></div>
+  <div class="row" style="margin-top:6px"><div class="t"><b>Шрифт</b></div><span class="v">Manrope ›</span></div>
+  <div class="row"><div class="t"><b>Точне оновлення</b><s>Перемикається точно в момент відключення</s></div><div class="sw"></div></div></div>
+ <div class="sec"><div class="lbl">Тема</div><div class="grid thg"></div><div class="more">Усі теми ›</div></div>
+ <div class="sec" style="padding:8px 16px"><div class="row"><div class="t"><b>Версія 1.0.0</b></div><span class="v">Перевірити оновлення ›</span></div></div></div><div class="fade"></div><div class="nav"><div class="nv "><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="nv on"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="10" rx="3"/><path d="M6 18h12M9 21h6"/></svg></div></div></div></div>
+</div>
+<div class="row2" style="margin-top:20px"><div class="c2"><div class="tag"><span class="step">a</span>Адреси<i>Кнопка з адресою відкриває список: вибір, кошик видаляє (з «Скасувати» внизу), «Додати адресу» внизу списку.</i></div><div class="phone ph2"><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in"><div class="hdr" style="padding-bottom:2px"><div class="wm" style="font-size:20px"><span class="bolt"><svg class="ic" viewBox="0 0 24 24" style="width:23.0px;height:23.0px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M13 3.500L5.500 13.500H11L10.500 20.500l8-10H13z"/></svg></span>Світлограф</div></div><div class="ab"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Соборна, 120<span class="car"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10c1.500 1.800 3.500 4 5 4s3.500-2.200 5-4"/></svg></span></div><div class="hero"><div class="q">черга 3.1</div><div class="k">ЗАРАЗ</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div class="sec"><div class="dr"><b>Сьогодні</b><span>чт, 24 грудня</span></div><div class="bar b1"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm past">06:00–09:00</span><span class="tm">17:00–20:30</span><span class="tm mb">20:30–21:00 можливе</span></div></div></div>
+<div class="scrim2"></div><div class="dd2"><div class="hd"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="sp">Мої адреси</span><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 14c1.500-1.800 3.500-4 5-4s3.500 2.200 5 4"/></svg></div>
+<div class="seglist">
+<div class="ai on"><div class="lead"><svg class="ic" viewBox="0 0 24 24" style="width:21.0px;height:21.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5.500 12.500l4 4 9-9"/></svg></div><div class="t"><b>Соборна, 120</b><s>черга 3.1</s></div><div class="tb"><svg class="ic" viewBox="0 0 24 24" style="width:21.0px;height:21.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 7h16M9 7V6a3 3 0 0 1 6 0v1"/><path d="M6 7v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7"/><path d="M12 11.500v5"/></svg></div></div>
+<div class="ai"><div class="lead"><svg class="ic" viewBox="0 0 24 24" style="width:21.0px;height:21.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div class="t"><b>Металургів, 8</b><s>черга 5.2</s></div><div class="tb"><svg class="ic" viewBox="0 0 24 24" style="width:21.0px;height:21.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 7h16M9 7V6a3 3 0 0 1 6 0v1"/><path d="M6 7v10a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7"/><path d="M12 11.500v5"/></svg></div></div>
+</div><div class="addrow"><svg class="ic" viewBox="0 0 24 24" style="width:21.0px;height:21.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5.500v13M5.500 12h13"/></svg>Додати адресу</div></div><div class="nav"><div class="nv on"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="nv "><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="4" width="18" height="10" rx="3"/><path d="M6 18h12M9 21h6"/></svg></div></div></div></div>
+<div class="c2"><div class="tag"><span class="step">b</span>Нова адреса: вулиця<i>«Додати адресу» відкриває аркуш знизу. Вводите кілька літер — підказки з таблиці «Запоріжжяобленерго».</i></div><div class="phone ph2"><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in"><div class="hdr" style="padding-bottom:2px"><div class="wm" style="font-size:20px"><span class="bolt"><svg class="ic" viewBox="0 0 24 24" style="width:23.0px;height:23.0px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M13 3.500L5.500 13.500H11L10.500 20.500l8-10H13z"/></svg></span>Світлограф</div></div><div class="ab"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Соборна, 120<span class="car"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10c1.500 1.800 3.500 4 5 4s3.500-2.200 5-4"/></svg></span></div><div class="hero"><div class="q">черга 3.1</div><div class="k">ЗАРАЗ</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div class="sec"><div class="dr"><b>Сьогодні</b><span>чт, 24 грудня</span></div><div class="bar b1"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm past">06:00–09:00</span><span class="tm">17:00–20:30</span><span class="tm mb">20:30–21:00 можливе</span></div></div></div><div class="scrim"></div><div class="sheet" style="bottom:230px;border-radius:28px 28px 0 0"><div class="grab"></div><div class="sh">Нова адреса</div>
+<div class="inp"><span>соб<span class="cur"></span></span><i>вулиця</i></div>
+<div class="sug"><div><b>Соб</b>орний проспект</div><div><b>Соб</b>олева вулиця</div><div>вулиця <b>Соб</b>ко</div></div>
+<div class="link">Знаю свою чергу ›</div></div><div class="kb"><div><u>й</u><u>ц</u><u>у</u><u>к</u><u>е</u><u>н</u><u>г</u><u>ш</u><u>щ</u><u>з</u><u>х</u></div><div><u>ф</u><u>і</u><u>в</u><u>а</u><u>п</u><u>р</u><u>о</u><u>л</u><u>д</u><u>ж</u><u>є</u></div><div><u>я</u><u>ч</u><u>с</u><u>м</u><u>и</u><u>т</u><u>ь</u><u>б</u><u>ю</u></div><div><u>пробіл</u></div></div></div></div>
+<div class="c2"><div class="tag"><span class="step">c</span>Будинок і черга<i>Після вулиці — номери будинків. Обрали — одразу видно чергу. «Додати» зберігає й відкриває її графік.</i></div><div class="phone ph2"><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in"><div class="hdr" style="padding-bottom:2px"><div class="wm" style="font-size:20px"><span class="bolt"><svg class="ic" viewBox="0 0 24 24" style="width:23.0px;height:23.0px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M13 3.500L5.500 13.500H11L10.500 20.500l8-10H13z"/></svg></span>Світлограф</div></div><div class="ab"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Соборна, 120<span class="car"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10c1.500 1.800 3.500 4 5 4s3.500-2.200 5-4"/></svg></span></div><div class="hero"><div class="q">черга 3.1</div><div class="k">ЗАРАЗ</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div class="sec"><div class="dr"><b>Сьогодні</b><span>чт, 24 грудня</span></div><div class="bar b1"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm past">06:00–09:00</span><span class="tm">17:00–20:30</span><span class="tm mb">20:30–21:00 можливе</span></div></div></div><div class="scrim"></div><div class="sheet"><div class="grab"></div><div class="sh">Нова адреса</div>
+<div class="inp done">Соборний проспект<i>вулиця</i></div>
+<div class="inp"><span>1<span class="cur"></span></span><i>будинок</i></div>
+<div class="hs"><div>1</div><div>10</div><div>12</div><div>100</div><div>104</div><div>112</div><div>116</div><div class="on">120</div><div>120А</div><div>122</div><div>130</div><div>134</div><div>140</div><div>146</div><div>…</div></div>
+<div class="found">Соборний проспект, 120<span>черга 3.1</span></div>
+<div class="btn">Додати</div></div></div></div>
+<div class="c2"><div class="tag"><span class="step">d</span>Або одразу черга<i>«Знаю свою чергу» з кроку b: сітка з 12 черг, без адреси.</i></div><div class="phone ph2"><div class="sb"><span>12:46</span><span>▾ ▮ 78%</span></div><div class="in"><div class="hdr" style="padding-bottom:2px"><div class="wm" style="font-size:20px"><span class="bolt"><svg class="ic" viewBox="0 0 24 24" style="width:23.0px;height:23.0px;fill:currentColor;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M13 3.500L5.500 13.500H11L10.500 20.500l8-10H13z"/></svg></span>Світлограф</div></div><div class="ab"><span class="pin"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.800-6 11.200-7 11.200z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Соборна, 120<span class="car"><svg class="ic" viewBox="0 0 24 24" style="width:19.0px;height:19.0px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10c1.500 1.800 3.500 4 5 4s3.500-2.200 5-4"/></svg></span></div><div class="hero"><div class="q">черга 3.1</div><div class="k">ЗАРАЗ</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div class="sec"><div class="dr"><b>Сьогодні</b><span>чт, 24 грудня</span></div><div class="bar b1"></div><div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="times"><span class="tm past">06:00–09:00</span><span class="tm">17:00–20:30</span><span class="tm mb">20:30–21:00 можливе</span></div></div></div><div class="scrim"></div><div class="sheet"><div class="grab"></div><div class="sh">Моя черга</div>
+<div class="note" style="padding:0 4px 12px">Якщо знаєте чергу з сайту «Запоріжжяобленерго», оберіть її тут.</div>
+<div class="qg"><div class="">1.1</div><div class="">1.2</div><div class="">2.1</div><div class="">2.2</div><div class="on">3.1</div><div class="">3.2</div><div class="">4.1</div><div class="">4.2</div><div class="">5.1</div><div class="">5.2</div><div class="">6.1</div><div class="">6.2</div></div>
+<div class="btn">Додати чергу 3.1</div></div></div></div>
+</div>
+<script>
+const segs=(spec)=>spec.map(([f,c])=>`<u style="flex:${f};background:${c}"></u>`).join('');
+const B='var(--bar)',O='var(--hh)',M='var(--maybe)';
+document.querySelectorAll('.b1').forEach(e=>e.innerHTML=segs([[6,B],[3,O],[8,B],[3.5,O],[.5,M],[3,B]])+'<div class="now" style="left:53%"></div>');
+document.querySelectorAll('.b2').forEach(e=>e.innerHTML=segs([[9,B],[3,O],[6.5,B],[3,O],[2.5,B]]));
+const TH=[['Тепла пастель','#FBEDE1','#F4A06B','#F0DCCB',1],['Рожева','#FCEAF1','#F07AAE','#E9D3F5'],['Синьо-жовта','#E8EEFB','#FFC800','#0E2F66'],['Неон 2077','#0E1410','#39FF6A','#3A0A2A']];
+document.querySelectorAll(".thg").forEach(e=>e.innerHTML=TH.map(([n,c,b,o,s])=>`<div class="tile ${s?'sel':''}"><div class="th2" style="height:44px;border-radius:12px;padding:8px;display:flex;align-items:flex-end;background:${c}"><div style="display:flex;gap:2px;height:10px;width:100%"><u style="flex:6;background:${b};border-radius:3px"></u><u style="flex:3;background:${o};border-radius:3px"></u><u style="flex:5;background:${b};border-radius:3px"></u></div></div><div class="n">${n}</div></div>`).join(''));
+</script></body></html>

@@ -1,0 +1,50 @@
+# Android: two screens (Графік + Віджет)
+
+Approved by the owner on 2026-12-24. `screens.png` is the target look (`screens.html` has exact sizes, colours and icon paths).
+The three `.mp4` files are the approved animations; the `.js` next to each has the exact timing (see its `seek` function).
+Colours come from the app's existing theme palettes, not from the drawings.
+
+## Rules
+- The same fact appears once per screen. Do not add titles, captions, legends or repeated queue/status texts.
+- Icons: one family of thin rounded outlines (24 viewport, 2 stroke, round caps and joins). Use the paths in `screens.html`
+  as own ImageVectors. No emoji and no Material icons on these two screens or their sheets. The bolt stays the app's own bolt.
+- Countdown in words: `ще 4 год 14 хв` (under an hour `ще 14 хв`), in the app and in the widget. In the widget keep the
+  short `4:14` form only where the words do not fit.
+
+## Navigation
+Floating pill at the bottom, centred, icons only, two tabs: calendar = Графік (opens first), widget = Віджет.
+Content scrolls under it with a soft fade; keep bottom padding so nothing is hidden. Hide it while the keyboard is open.
+Content descriptions "Графік" / "Віджет". Each tab keeps its scroll position. Back on Віджет goes to Графік.
+Opened to configure a widget: open on Віджет with the existing address chooser at the top.
+
+## Графік
+Wordmark; address button; "ЗАРАЗ" card (queue top right, status, `до 17:00 · ще 4 год 14 хв`); card per day (Сьогодні, Завтра):
+title, date, bar, 00–24 ticks, outage time chips (past ones struck through and faded, possible ones in the "maybe" colour with "можливе").
+Keep existing states: loading, not published yet, no outages. Pull to refresh stays, the refresh button goes. Data note at the bottom.
+Update banner (only when there is an update) and the old-app card go at the top of this screen.
+No saved address: show the address search directly in place of the button and the cards.
+
+### Address button and list
+Short address + chevron. Tap: the button itself grows into the panel (address-dropdown.mp4): springs damping 0.8 / stiffness 380,
+rows staggered 45 ms, scrim over everything including the pill. Rows: tick for the current address, pin for others, queue under the name,
+trash button. "Додати адресу" at the bottom. Tapping a row selects it and closes. Trash removes with the existing "Скасувати" snackbar.
+Tap outside, chevron or Back closes.
+
+### Add address sheet
+Bottom sheet: street field with suggestions, then house field with a grid of numbers, then address + queue and "Додати".
+"Знаю свою чергу" swaps to the queue grid with "Додати чергу 3.1". Reuse the existing search logic and its error fallback.
+The sheet's bottom corners are square and it sits flush on the keyboard while the keyboard is open.
+
+## Віджет
+1. Preview: the real widget on its gradient frame (existing WidgetPreview), with "Додати на головний екран" inside the frame, under the widget.
+   Hidden when a widget is already placed. Where pinning is not supported, keep the existing hint text inside the frame.
+   After a widget is added: widget-added.mp4 (card bounce, one light ring, button becomes "Додано" with a tick that draws itself, then the
+   button leaves and the frame closes up). The confirmation window in the video is Android's own; do not build it. If the user cancels, nothing changes.
+2. Background choice, font, exact updates (no explanation text under the background choice).
+3. Тема: tiles with colours only (no "Світло є" text) and the name. Four tiles, always including the selected one; "Усі теми" expands to all,
+   with "Як шпалери" as the wide tile.
+   Picking a theme: theme-ripple.mp4. The new colours spread as a circle from the centre of the tapped tile over the whole screen, pill and system
+   bars area included, 700 ms, cubic-bezier(.35,0,.25,1), with a soft glowing edge in the new primary colour that fades as it grows. The tile dips while pressed.
+   Suggested way: record the old screen into a GraphicsLayer/bitmap, switch the theme, draw the old picture on top with a growing circular hole.
+   A second tap mid-animation must not break it. Keep changing the launcher icon only after the app is left.
+4. Version and "Перевірити оновлення".
