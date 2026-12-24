@@ -23,11 +23,38 @@ public sealed class PanelWindow : PopupWindow
     public PanelWindow() : base("Світлограф", W)
     {
         Root.Children.Add(_main);
-        Rebuild();
+        RebuildNow();
     }
 
+#if DEBUG
+    /// Raises the error WinUI reports for a failed render from inside a XAML event, to test the restart.
+    public void TestFailure()
+    {
+        var b = new Border();
+        b.Loaded += (_, _) => throw new System.Runtime.InteropServices.COMException("test render failure", unchecked((int)0x800F1001));
+        _main.Children.Add(b);
+    }
+#endif
+
+    bool _rebuildQueued;
+
+    /// Rebuilds once the current burst of changes is over. Two rebuilds in one frame threw away a tree
+    /// that never rendered, and WinUI then failed ("Invalid attribute value Unknown for property Stroke")
+    /// and stopped drawing the whole process.
     public void Rebuild()
     {
+        if (_rebuildQueued) return;
+        _rebuildQueued = true;
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            _rebuildQueued = false;
+            RebuildNow();
+        });
+    }
+
+    void RebuildNow()
+    {
+        ParkFocus();
         var p = Themes.Current;
         ApplyTheme(p);
         var now = DataService.Now;
@@ -256,8 +283,8 @@ public sealed class PanelWindow : PopupWindow
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(0, 48, 12, 0),
             Child = list,
-            Translation = new System.Numerics.Vector3(0, 0, 32),
-            Shadow = new ThemeShadow(),
+            Translation = DebugOptions.Current.Skip.Contains("shadow") ? default : new System.Numerics.Vector3(0, 0, 32),
+            Shadow = DebugOptions.Current.Skip.Contains("shadow") ? null : new ThemeShadow(),
         };
         Root.Children.Add(_dropdown);
         RefreshChevron();
@@ -270,6 +297,7 @@ public sealed class PanelWindow : PopupWindow
     void CloseDropdown(bool refit = true)
     {
         if (_dropdown == null) return;
+        ParkFocus();
         Root.Children.Remove(_dropdown);
         _dropdown = null;
         RefreshChevron();
@@ -328,13 +356,13 @@ public sealed class PanelWindow : PopupWindow
         if (IsOpen && !forceOpen) { Hide(); return; }
         // The click that took focus away already closed it: don't reopen on the same click.
         if (!forceOpen && (DateTime.UtcNow - HiddenAt).TotalMilliseconds < 350) return;
-        Rebuild();
+        RebuildNow();
         ShowNear(anchor, atPoint: false);
     }
 
     public void Open()
     {
-        Rebuild();
+        RebuildNow();
         Native.GetCursorPos(out var pt);
         ShowNear(pt, atPoint: false);
     }

@@ -213,25 +213,27 @@ public static class BarView
                     CornerRadius = radius,
                 };
             default:
-                var hatch = new Canvas { IsHitTestVisible = false };
-                var stroke = U.B(p.OnEc, 0x4D);
-                for (double x = -height; x < 1440; x += 8.5)
+                // Diagonal stripes as one path (one stroke, nothing added or removed during layout),
+                // clipped to the segment.
+                var sb = new System.Text.StringBuilder();
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                for (double x = -height; x < 420; x += 8.5)
+                    sb.Append(ci, $"M{x:0.##},{height + 1:0.##}L{x + height + 2:0.##},-1");
+                var hatch = new Microsoft.UI.Xaml.Shapes.Path
                 {
-                    hatch.Children.Add(new Line
-                    {
-                        X1 = x, Y1 = height + 1, X2 = x + height + 2, Y2 = -1,
-                        Stroke = stroke, StrokeThickness = 2,
-                    });
-                }
-                var g = new Grid { Background = U.B(p.Ec), CornerRadius = radius };
-                g.Children.Add(hatch);
-                // Clip the hatch to the segment (the rounded corners clip it too).
-                g.SizeChanged += (_, e) =>
-                {
-                    hatch.Clip = new RectangleGeometry { Rect = new Windows.Foundation.Rect(0, 0, e.NewSize.Width, e.NewSize.Height) };
-                    for (int i = hatch.Children.Count - 1; i >= 0; i--)
-                        if (((Line)hatch.Children[i]).X1 > e.NewSize.Width + 2) hatch.Children.RemoveAt(i);
+                    Data = (Geometry)Microsoft.UI.Xaml.Markup.XamlBindingHelper.ConvertValue(typeof(Geometry), sb.ToString()),
+                    Stroke = U.B(p.OnEc, 0x4D),
+                    StrokeThickness = 2,
+                    IsHitTestVisible = false,
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Top,
                 };
+                var g = new Grid { Background = U.B(p.Ec), CornerRadius = radius };
+                var clipHost = new Grid();
+                clipHost.Children.Add(hatch);
+                g.Children.Add(clipHost);
+                clipHost.SizeChanged += (_, e) =>
+                    clipHost.Clip = new RectangleGeometry { Rect = new Windows.Foundation.Rect(0, 0, e.NewSize.Width, e.NewSize.Height) };
                 return g;
         }
     }

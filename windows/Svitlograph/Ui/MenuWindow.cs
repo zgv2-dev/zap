@@ -22,6 +22,7 @@ public sealed class MenuWindow : PopupWindow
 
     void Build()
     {
+        ParkFocus();
         var p = Themes.Current;
         ApplyTheme(p);
         _list.Children.Clear();

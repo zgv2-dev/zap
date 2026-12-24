@@ -14,6 +14,8 @@ public sealed class DebugOptions
     public int? LeadMinutes { get; set; }
     /// Multiplies every font size, to check layouts at large text.
     public double TextScale { get; set; } = 1;
+    /// Steps to skip on a data change, for bisecting ("tray", "widgets", "notify").
+    public string Skip { get; set; } = "";
 
     public static DebugOptions Current { get; private set; } = new();
 

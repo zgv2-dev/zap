@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Svitlograph.Core;
 using Windows.ApplicationModel;
@@ -36,6 +37,7 @@ public sealed class SettingsWindow : Window
         _root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         _root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         _root.Children.Add(_titleBar);
+        _root.Children.Add(_focusSink);
         Grid.SetRow(_scroll, 1);
         _scroll.Content = _main;
         _root.Children.Add(_scroll);
@@ -62,7 +64,7 @@ public sealed class SettingsWindow : Window
     public async void ShowWindow()
     {
         await LoadStartup();
-        Rebuild();
+        RebuildNow();
         AppWindow.Show(true);
         Activate();
         Native.SetForegroundWindow(Hwnd);
@@ -81,7 +83,57 @@ public sealed class SettingsWindow : Window
         catch { _startup = null; }
     }
 
+    bool _rebuildQueued;
+
+    /// Coalesced, like the panel: never two rebuilds in one frame.
     public void Rebuild()
+    {
+        if (_rebuildQueued) return;
+        _rebuildQueued = true;
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            _rebuildQueued = false;
+            RebuildNow();
+        });
+    }
+
+    // See PopupWindow: never remove the element that draws a keyboard focus rectangle.
+    readonly ContentControl _focusSink = new()
+    {
+        IsTabStop = true, UseSystemFocusVisuals = false, Width = 0, Height = 0, Opacity = 0, IsHitTestVisible = false,
+    };
+
+    void RebuildNow()
+    {
+        string? focusName = null;
+        var focusState = FocusState.Programmatic;
+        if (Content?.XamlRoot is { } xr && FocusManager.GetFocusedElement(xr) is Control fc && fc != _focusSink)
+        {
+            focusName = AutomationProperties.GetName(fc);
+            focusState = fc.FocusState;
+            _focusSink.Focus(FocusState.Programmatic);
+        }
+        RebuildContent();
+        if (!string.IsNullOrEmpty(focusName))
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (FindByName(_main, focusName) is Control c) c.Focus(focusState == FocusState.Unfocused ? FocusState.Programmatic : focusState);
+            });
+    }
+
+    static DependencyObject? FindByName(DependencyObject root, string name)
+    {
+        int n = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < n; i++)
+        {
+            var c = VisualTreeHelper.GetChild(root, i);
+            if (c is Control ctl && AutomationProperties.GetName(ctl) == name) return c;
+            if (FindByName(c, name) is { } hit) return hit;
+        }
+        return null;
+    }
+
+    void RebuildContent()
     {
         var p = Themes.Current;
         _root.RequestedTheme = p.Dark ? ElementTheme.Dark : ElementTheme.Light;

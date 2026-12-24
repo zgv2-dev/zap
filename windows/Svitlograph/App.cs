@@ -137,7 +137,28 @@ public sealed class App : Application, IXamlMetadataProvider
     {
         Resources.MergedDictionaries.Add(new XamlControlsResources());
         _dq = DispatcherQueue.GetForCurrentThread();
-        UnhandledException += (_, e) => { Log.Write("unhandled: " + e.Exception); e.Handled = true; };
+        UnhandledException += (_, e) =>
+        {
+            Log.Write("unhandled: " + e.Exception + "\n" + e.Message);
+            e.Handled = true;
+            // A failed XAML render (0x800F1001) leaves every window of the process blank for good.
+            // The tray icon still works, so start over quietly, reopening the panel if it was open.
+            if (e.Exception.HResult == unchecked((int)0x800F1001) && !_restarting)
+            {
+                _restarting = true;
+                var cmd = _panel?.IsOpen == true ? "--cmd panel" : _settings?.IsVisible == true ? "--cmd settings" : "--cmd quiet";
+                Log.Write("restarting after a render failure: " + cmd);
+                _tray?.Dispose();
+                var r = Microsoft.Windows.AppLifecycle.AppInstance.Restart(cmd);
+                Log.Write("restart failed: " + r);
+            }
+        };
+#if DEBUG
+        DebugSettings.XamlResourceReferenceFailed += (_, e) => Log.Write("xaml resource: " + e.Message);
+        DebugSettings.LayoutCycleTracingLevel = Microsoft.UI.Xaml.LayoutCycleTracingLevel.High;
+        DebugSettings.IsXamlResourceReferenceTracingEnabled = true;
+        AppDomain.CurrentDomain.FirstChanceException += (_, e) => { if (e.Exception is System.Runtime.InteropServices.COMException) Log.Write("first chance: " + e.Exception.Message + "\n" + Environment.StackTrace); };
+#endif
         Log.Write($"app started {VersionText}{(DebugBuild ? " (debug)" : "")}");
 
         _panel = new PanelWindow();
@@ -215,13 +236,17 @@ public sealed class App : Application, IXamlMetadataProvider
         _lastDay = day;
     }
 
+    static bool _restarting;
+
     void OnDataChanged()
     {
-        UpdateTray(force: true);
+        var skip = DebugOptions.Current.Skip;
+        if (skip.Length > 0) Log.Write($"data changed: panel {_panel.IsOpen}, settings {_settings?.IsVisible}");
+        if (!skip.Contains("tray")) UpdateTray(force: true);
         if (_panel.IsOpen) _panel.Rebuild();
         if (_settings?.IsVisible == true) _settings.Rebuild();
-        WidgetProvider.Instance.UpdateAll();
-        Notifier.Reschedule();
+        if (!skip.Contains("widgets")) WidgetProvider.Instance.UpdateAll();
+        if (!skip.Contains("notify")) Notifier.Reschedule();
     }
 
     void UpdateTray(bool force = false)
@@ -295,7 +320,26 @@ public sealed class App : Application, IXamlMetadataProvider
             case "add": app.AddAddress(); break;
             case "refresh": _ = D.RefreshAsync(); break;
             case "hide": app._panel.Hide(); app._menu.Hide(); app._settings?.HideWindow(); break;
+            case "quiet": break;
+#if DEBUG
+            case "debug-crash":
+                // Exercises the restart path with the error WinUI raises when a render fails.
+                app._panel.TestFailure();
+                break;
+#endif
             case "debug-reload": D.ReloadDebug(); _ = D.RefreshAsync(); break;
+#if DEBUG
+            case "dump-icons":
+                // Every tray state at 16/24/32 px on a light and a dark taskbar, for review.
+                var dir = Store.PathOf("icons"); Directory.CreateDirectory(dir);
+                foreach (var st in Enum.GetValues<Ui.TrayState>())
+                    foreach (var px in new[] { 16, 24, 32 })
+                        foreach (var dark in new[] { false, true })
+                            using (var bmp = Ui.Glyphs.Tray(st, px, dark))
+                                bmp.Save(System.IO.Path.Combine(dir, $"{st}-{px}-{(dark ? "dark" : "light")}.png"));
+                Log.Write("icons dumped");
+                break;
+#endif
             case "quit": app.Quit(); break;
             default:
                 if (cmd.StartsWith("theme:")) { D.Settings.Theme = cmd[6..]; D.SaveSettings(); }

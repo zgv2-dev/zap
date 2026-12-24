@@ -46,6 +46,7 @@ public abstract class PopupWindow : Window
         SetWindowLongPtr(Hwnd, GWL_EXSTYLE, (IntPtr)((ex | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW));
 
         SystemBackdrop = new DesktopAcrylicBackdrop();
+        Root.Children.Add(_focusSink);
         _tint.Child = Root;
         Content = _tint;
         _tint.KeyDown += (_, e) =>
@@ -72,6 +73,21 @@ public abstract class PopupWindow : Window
     }
 
     protected virtual void OnEscape() => Hide();
+
+    // Holds focus (with no focus rectangle) while content is replaced. Removing the element that is
+    // drawing a keyboard focus rectangle makes WinUI fail ("Invalid attribute value Unknown for property
+    // Stroke") and stop drawing the whole process.
+    readonly ContentControl _focusSink = new()
+    {
+        IsTabStop = true, UseSystemFocusVisuals = false, Width = 0, Height = 0, Opacity = 0,
+        IsHitTestVisible = false,
+    };
+
+    protected void ParkFocus()
+    {
+        if (Content?.XamlRoot is { } xr && FocusManager.GetFocusedElement(xr) is DependencyObject f && f != _focusSink)
+            _focusSink.Focus(FocusState.Programmatic);
+    }
 
     protected void ApplyTheme(Pal p)
     {
