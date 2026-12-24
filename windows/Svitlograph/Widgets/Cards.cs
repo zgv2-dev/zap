@@ -127,16 +127,18 @@ public static class Cards
     {
         if (list.Count == 0)
             return Message("Немає адрес", "Додайте адресу в Світлографі, і віджет покаже її графік.", p, "add", size);
+        bool small = size is null or "small";
         var choices = new JsonArray(list.Select(a => (JsonNode)new JsonObject
         {
-            ["title"] = a.Detail.Length > 0 && a.Title != a.Detail ? $"{a.Title} · {a.Detail}" : a.Title,
+            // The small tile has room for a drop-down, not a radio list with details.
+            ["title"] = small ? a.Title : a.Detail.Length > 0 && a.Title != a.Detail ? $"{a.Title} · {a.Detail}" : a.Title,
             ["value"] = a.Id,
         }).ToArray());
         var card = Card(p.Card,
-            Text("Яку адресу показувати?", p, "medium", "bolder", on: p.Card),
+            Text("Яку адресу показувати?", p, small ? "default" : "medium", "bolder", on: p.Card),
             new JsonObject
             {
-                ["type"] = "Input.ChoiceSet", ["id"] = "address", ["style"] = "expanded",
+                ["type"] = "Input.ChoiceSet", ["id"] = "address", ["style"] = small ? "compact" : "expanded",
                 // A deleted address is no longer a choice: preselect the first one instead.
                 ["value"] = list.Any(a => a.Id == current) ? current : list[0].Id, ["choices"] = choices,
             });
