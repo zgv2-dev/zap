@@ -64,3 +64,20 @@ Each address has its own widget. If address A has a widget and the user switches
   opens the address chooser for that widget. "Скасувати" restores the address with the same Place.id, so its widget comes back by itself.
 - Drop the binding when a widget is removed from the home screen.
 - Background, font and theme stay shared by all widgets. The round lock screen widget keeps its current behaviour.
+
+## Second round (DEV, 2026-12-24). Drawing: screens-v14.png / screens-v14.html
+On hold: do not build until DEV lifts the hold on Android. Where this differs from the text above, this section wins.
+- Header: one row on both tabs, wordmark left, address button right. The list opens from the button's new place (down and left) and the wordmark fades.
+- Tab icons: bolt in a circle, tiles. Paths are in the HTML.
+- Named addresses, pencil and edit sheet, "За адресою / За чергою", one "Додати" button above the keyboard: as in ../ios-two-screens/SPEC.md. Queue grid: 2 columns.
+- Outage uses the chip colour with a hatch on the bar and on chips. Yellow/ochre is only for "можливе" and "офлайн"; selected options use primaryContainer.
+- "Може не бути" replaces "Можливе відключення". Footer: "Оновлено о 12:41." or amber dot + "Офлайн · дані за 16:05."
+- Alerts, new on Android: "Сповіщати / За 15 хв до відключення" on Графік. Tap the row for the lead time (5, 10, 15, 30, 60), switch for on/off. A plain notification
+  in its own channel, not the dropped Now Bar one. Ask for the notification permission only when it is switched on. Off by default. For the selected address.
+  Reschedule after every schedule refresh, address change, setting change and reboot.
+- Default widget background: Картка (was Без фону). New installs only: on update, anyone who never picked a background keeps Без фону, so placed widgets don't change.
+- "Без фону" shows "Текст: Світлий / Темний"; the first value comes from WallpaperColors.HINT_SUPPORTS_DARK_TEXT when available, else light.
+- Themes: one horizontal row, "Усі" in the header opens all. Version and update check: one footer line; a clear update card only when an update exists.
+- Narrow widget: "до 17:00" and "ще 4:14" on two lines; "now" line taller than the bar. Must survive the largest font scale.
+- Field names on the text field border; no right-pointing arrows on rows; Material Switch.
+- With "Remove animations" on, the ripple and the list use a short fade or none.
