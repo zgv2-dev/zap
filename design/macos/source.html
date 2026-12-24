@@ -1,0 +1,280 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;font-feature-settings:'tnum','cv11';background:#EDE6DD;-webkit-font-smoothing:antialiased;width:1840px;padding:44px 48px 60px;color:#2E221A}
+.warm{--tint:#E8894E;--bar:#F4A06B;--z:#D9A21E;--zfill:#FBE7B5;--onZ:#5A3E05;
+  --bg:#F7F1EA;--card:#FFFFFF;--fill:rgba(120,90,60,.10);--sep:rgba(60,40,25,.14);
+  --label:#2E221A;--label2:rgba(60,42,30,.62);--label3:rgba(60,42,30,.38);
+  --peach:#FFD9BE;--onPeach:#4A2208;--rose:#F9D2D2;--onRose:#7A2229;--hatch:rgba(122,34,41,.28);
+  --wcard:#FFF7F0;--glass:rgba(250,244,238,.78);--glassEdge:rgba(255,255,255,.9);--sel:rgba(232,137,78,.14)}
+.warmdark{--tint:#FFB98C;--bar:#FFB98C;--z:#E2B24A;--zfill:#5A4417;--onZ:#FFE9B8;
+  --bg:#120D0B;--card:#221A16;--fill:rgba(255,220,190,.10);--sep:rgba(255,230,210,.12);
+  --label:#F6EAE0;--label2:rgba(246,234,224,.62);--label3:rgba(246,234,224,.35);
+  --peach:#6B3B1E;--onPeach:#FFE3D0;--rose:#6E2A2E;--onRose:#FFD9DA;--hatch:rgba(255,190,190,.30);
+  --wcard:#2A211C;--glass:rgba(34,26,22,.80);--glassEdge:rgba(255,235,220,.18);--sel:rgba(255,185,140,.14)}
+svg{display:block}.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{font-size:21px;font-weight:700;letter-spacing:-.2px}
+.cap{font-size:14px;color:rgba(60,42,30,.66);margin-top:5px;line-height:1.4;max-width:820px}
+.sec{margin-top:52px}.sec:first-child{margin-top:0}
+.row{display:flex;gap:40px;align-items:flex-start;margin-top:22px}.row.p>div{width:372px;flex:none}
+.lbl{font-size:16px;font-weight:700;margin-bottom:4px}.lbl+.cap{margin:0 0 14px;max-width:none}
+
+/* popover */
+.pop{width:372px;border-radius:24px;background:var(--glass);backdrop-filter:blur(30px) saturate(1.8);color:var(--label);
+  box-shadow:inset 0 1px 0 var(--glassEdge),inset 0 0 0 .5px var(--glassEdge),0 0 0 .5px rgba(0,0,0,.18),0 22px 60px rgba(40,22,10,.32);padding:12px 12px 14px;position:relative}
+.solid .pop{background:var(--bg)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 10px 6px}
+.wm{display:flex;gap:6px;align-items:center;font-weight:800;font-size:17px;letter-spacing:-.3px}
+.wm svg{color:#F2A33A}
+.hbtns{display:flex;gap:6px;align-items:center}
+.abtn{display:flex;gap:5px;align-items:center;height:30px;padding:0 10px 0 9px;border-radius:15px;background:var(--fill);font-size:13.5px;font-weight:600}
+.mbtn{width:30px;height:30px;border-radius:15px;background:var(--fill);display:grid;place-items:center}
+.now{border-radius:18px;padding:12px 15px 13px;background:var(--peach);color:var(--onPeach)}
+.now.off{background:var(--rose);color:var(--onRose)}.now.maybe{background:var(--zfill);color:var(--onZ)}
+.warmdark .now.off{background:#7A2B30;color:#FFE1E1}
+.now .t{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.4px;opacity:.85}
+.now .t span{font-weight:600;letter-spacing:0;font-size:12.5px}
+.now .s{font-size:30px;font-weight:850;letter-spacing:-1px;margin:2px 0 3px;line-height:1.1}
+.now .d{font-size:14px;font-weight:650}
+.box{margin-top:8px;border-radius:18px;background:var(--card)}
+.day{padding:11px 15px 13px}.day+.day{border-top:.5px solid var(--sep)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.dh b{font-size:14.5px;font-weight:650}.dh i{font-style:normal;font-size:12.5px;color:var(--label2)}
+.ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--label2);margin-top:5px;padding:0 1px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.chip{background:var(--rose);color:var(--onRose);font-size:12px;font-weight:650;padding:4px 9px;border-radius:100px}
+.chip.past{opacity:.55;text-decoration:line-through}
+.chip.mb{background:var(--zfill);color:var(--onZ);box-shadow:inset 0 0 0 1.5px var(--z)}
+.none{font-size:13px;color:var(--label2);padding:2px 0 2px}
+.al{display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 15px;height:44px;font-size:14px;font-weight:550}
+.al .v{display:flex;gap:10px;align-items:center;color:var(--label2);font-size:13px}
+.sw{width:38px;height:22px;border-radius:11px;background:var(--tint);position:relative}
+.sw::after{content:'';position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.offs{background:var(--fill)}.sw.offs::after{right:auto;left:2px}
+.foot{font-size:11.5px;color:var(--label2);padding:9px 6px 0;line-height:1.4}
+.foot b{color:var(--label);font-weight:650}
+.dot{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--z);margin-right:5px;vertical-align:1px}
+
+/* bars */
+.bar{position:relative;height:var(--h,22px)}
+.bar .sg{position:absolute;top:0;bottom:0;border-radius:var(--r,6px)}
+.sg.on{background:var(--bar)}
+.sg.off{background:var(--rose);background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--hatch) 4px 5.5px)}
+.sg.mb{background:var(--card);box-shadow:inset 0 0 0 2px var(--z)}
+.bar .nl{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--label);box-shadow:0 0 0 2px var(--card)}
+
+/* mac desktop */
+.desk{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 30px 70px rgba(40,25,15,.25)}
+.wall1{background:radial-gradient(120% 90% at 15% 10%,#F6C39E 0%,transparent 55%),radial-gradient(90% 80% at 90% 90%,#C98BA6 0%,transparent 60%),linear-gradient(160deg,#F2B48E,#D9918F 55%,#9C6C8A)}
+.wall2{background:radial-gradient(100% 80% at 80% 0%,#6B4436 0%,transparent 60%),linear-gradient(170deg,#3A2621,#241820 60%,#16121A)}
+.mbar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#2A1A12;font-size:13.5px;font-weight:600}
+.dk .mbar{color:#fff}
+.mbar .l,.mbar .r{display:flex;gap:18px;align-items:center}
+.mbar .l span{font-weight:500}.mbar .l span:first-of-type{font-weight:700}
+.mi{display:flex;gap:5px;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-weight:600}
+.mi.act{background:rgba(255,255,255,.42)}
+.dk .mi.act{background:rgba(255,255,255,.2)}
+
+/* widgets */
+.w{border-radius:22px;background:var(--wcard);color:var(--label);position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(60,30,15,.18)}
+.w.s{width:170px;height:170px;padding:14px 14px 13px}
+.w.m{width:364px;height:170px;padding:15px 16px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.w.l{width:364px;height:382px;padding:16px 16px 14px;display:flex;flex-direction:column}
+.wt{display:flex;justify-content:space-between;align-items:center}
+.badge{border-radius:10px;background:var(--peach);color:var(--onPeach);font-weight:750;font-size:12px;padding:4px 8px}
+.wst{font-weight:850;letter-spacing:-.6px;line-height:1.05}
+.wsub{color:var(--label2);font-weight:550;font-size:12.5px;margin-top:3px}
+.big{font-size:25px;font-weight:450;letter-spacing:-.5px;margin-top:6px}
+/* monochrome (unfocused desktop) */
+.mono .w{background:rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35);
+  --label:rgba(35,20,14,.88);--label2:rgba(35,20,14,.6);--bar:rgba(35,20,14,.72);--rose:rgba(35,20,14,.1);--onRose:rgba(35,20,14,.85);--hatch:transparent;--peach:rgba(35,20,14,.1);--onPeach:rgba(35,20,14,.85);--card:transparent;--z:rgba(35,20,14,.72);--zfill:transparent;--onZ:rgba(35,20,14,.85);--tint:rgba(35,20,14,.85)}
+.mono .w{background:rgba(255,255,255,.28)}
+.mono .bar .nl{box-shadow:none}
+
+/* window */
+.win{border-radius:16px;background:var(--bg);color:var(--label);overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 26px 60px rgba(40,22,10,.28)}
+.tb{height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;position:relative;border-bottom:.5px solid var(--sep)}
+.lights{position:absolute;left:16px;top:16px;display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:6px;background:#FF5F57}.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.ttl{position:absolute;top:11px;font-size:13.5px;font-weight:650}
+.tabs{display:flex;gap:4px}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:550;padding:6px 12px 5px;border-radius:9px;color:var(--label2)}
+.tabs .on{background:var(--fill);color:var(--tint)}
+.pane{padding:22px 28px 26px}
+.grp{border-radius:12px;background:var(--card);box-shadow:0 0 0 .5px var(--sep)}
+.gr{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;font-size:13.5px;position:relative}
+.gr+.gr::before{content:'';position:absolute;top:0;left:14px;right:14px;height:.5px;background:var(--sep)}
+.gr .v{color:var(--label2);display:flex;gap:8px;align-items:center}
+.gh{font-size:12px;font-weight:650;color:var(--label2);margin:18px 4px 7px;display:flex;justify-content:space-between}
+.gh:first-child{margin-top:0}
+.seg{display:flex;padding:2px;border-radius:8px;background:var(--fill)}
+.seg div{padding:4px 11px;border-radius:6px;font-size:12.5px;font-weight:550}
+.seg .on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.06)}
+.stage{border-radius:16px;background:linear-gradient(160deg,#F6C39E,#E3A1A0 55%,#C99BC0);padding:22px 0 14px;display:flex;flex-direction:column;align-items:center}
+.hint{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12.5px;color:var(--label2);margin-top:10px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.th{border-radius:12px;padding:10px 10px 8px;background:var(--card);box-shadow:0 0 0 .5px var(--sep);font-size:12px;font-weight:600}
+.th.on{box-shadow:0 0 0 2px var(--tint)}
+.th .sw3{height:30px;border-radius:7px;display:flex;align-items:center;gap:3px;padding:0 6px;margin-bottom:7px}
+.th .sw3 i{flex:1;height:7px;border-radius:4px}
+.th em{font-style:normal;font-weight:500;color:var(--label2);font-size:11px;margin-left:4px}
+.list .gr{min-height:52px}
+.pw{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;flex:none}
+.note{font-size:12px;color:var(--label2);margin:8px 4px 0;line-height:1.4}
+.btnrow{display:flex;gap:6px;margin-top:8px}
+.pb{height:24px;padding:0 10px;border-radius:6px;background:var(--card);box-shadow:0 0 0 .5px var(--sep),0 1px 2px rgba(0,0,0,.08);display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:550}
+
+/* notification */
+.ntf{width:356px;border-radius:20px;padding:12px 14px;display:flex;gap:11px;background:rgba(250,244,238,.82);backdrop-filter:blur(30px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 10px 30px rgba(40,22,10,.22);color:#2E221A}
+.appi{width:36px;height:36px;border-radius:9px;background:linear-gradient(160deg,#FFB27A,#E8794A);display:grid;place-items:center;color:#fff;flex:none}
+.ntf b{font-size:13px}.ntf p{font-size:13px;line-height:1.3;margin-top:1px}.ntf small{font-size:11.5px;color:rgba(60,42,30,.55);float:right;font-weight:500}
+.mbs{display:flex;flex-direction:column;gap:10px}
+.mbx{display:flex;align-items:center;gap:14px;font-size:13px}
+.strip{height:30px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 12px;font-size:13.5px;font-weight:600;color:#2A1A12;width:340px}
+.strip .cap2{color:rgba(60,42,30,.66);font-weight:500}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P={
+ bolt:'<path d="M13.2 3.5L6 13.3h5.2l-.6 7.2L18 10.7h-5.3z"/>',
+ nobolt:'<path d="M10.8 6.8l2.4-3.3-.5 7.2H18l-2 2.7M13.7 16.4l-3.1 4.1.6-7.2H6l1.9-2.6M4.5 4.5l15 15"/>',
+ pin:'<path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-6 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.4"/>',
+ chev:'<path d="M7 10c1.5 1.8 3.5 4 5 4s3.5-2.2 5-4"/>',
+ chevup:'<path d="M7 14c1.5-1.8 3.5-4 5-4s3.5 2.2 5 4"/>',
+ pencil:'<path d="M5 19l1-4.2L15.3 5.5a2.2 2.2 0 0 1 3.2 3.2L9.2 18z"/>',
+ check:'<path d="M5.5 12.5l4 4 9-9"/>',
+ plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+ more:'<circle cx="6" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="18" cy="12" r=".6"/>',
+ q:'<circle cx="12" cy="12" r="9.2"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.4"/><circle cx="12" cy="17" r=".4"/>',
+ back:'<path d="M14 7c-1.8 1.5-4 3.5-4 5s2.2 3.5 4 5"/>',
+ tiles:'<rect x="3" y="3.5" width="18" height="7.7" rx="3"/><rect x="3" y="14.2" width="7.6" height="6.8" rx="2.6"/><rect x="13.4" y="14.2" width="7.6" height="6.8" rx="2.6"/>',
+ boltc:'<circle cx="12" cy="12" r="9.2"/><path d="M12.9 7l-3.7 5.6h5.6L11.1 17.5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ list:'<circle cx="12" cy="10" r="2.4"/><path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-6 11.2-7 11.2z"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ x:'<path d="M7 7l10 10M17 7L7 17"/>',
+};
+const ic=(n,s=16,w=2)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" style="stroke-width:${w}">${P[n]}</svg>`;
+const fbolt=(s=16,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"><path d="M13 3.5L5.5 13.5H11L10.5 20.5l8-10H13z"/></svg>`;
+const T=[[0,6,'on'],[6,9,'off'],[9,17,'on'],[17,20.5,'off'],[20.5,21,'mb'],[21,24,'on']];
+const TM=[[0,9,'on'],[9,12,'off'],[12,18.5,'on'],[18.5,21.5,'off'],[21.5,24,'on']];
+const TOFF=[[0,6,'on'],[6,9,'off'],[9,17,'on'],[17,20.5,'off'],[20.5,21,'mb'],[21,24,'on']];
+const bar=(segs,now,h=22,r=6,gap=2)=>`<div class="bar" style="--h:${h}px;--r:${r}px">${segs.map(([a,b,k])=>`<div class="sg ${k}" style="left:calc(${a/24*100}% + ${a?gap/2:0}px);width:calc(${(b-a)/24*100}% - ${(a?gap/2:0)+(b<24?gap/2:0)}px)"></div>`).join('')}${now!=null?`<div class="nl" style="left:${now/24*100}%"></div>`:''}</div>`;
+const ticks='<div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+const chip=(t,c='')=>`<span class="chip ${c}">${t}</span>`;
+const head=(addr='Дім',open=false)=>`<div class="ph"><div class="wm">${fbolt(17)}Світлограф</div><div class="hbtns"><div class="abtn">${ic('pin',14)}${addr}${ic(open?'chevup':'chev',14)}</div><div class="mbtn">${ic('more',16,2.6)}</div></div></div>`;
+const NOW={on:['ЗАРАЗ','Світло є','до 17:00 · ще 4 год 14 хв',''],off:['ЗАРАЗ','Світла немає','увімкнуть о 20:30 · ще 2 год 14 хв','off'],mb:['ЗАРАЗ','Може не бути','до 21:00 · ще 14 хв','maybe']};
+function popover({st='on',now=12.77,today=T,chipsT,tomorrow=true,foot,alert=true,addr='Дім',q='3.1'}={}){
+ const n=NOW[st];
+ chipsT=chipsT||[chip('06:00–09:00','past'),chip('17:00–20:30'),chip('20:30–21:00 можливе','mb')];
+ return `<div class="pop">${head(addr)}
+ <div class="now ${n[3]}"><div class="t">${n[0]}<span>черга ${q}</span></div><div class="s">${n[1]}</div><div class="d">${n[2]}</div></div>
+ <div class="box"><div class="day"><div class="dh"><b>Сьогодні</b><i>чт, 24 грудня</i></div>${bar(today,now)}${ticks}<div class="chips">${chipsT.join('')}</div></div>
+ <div class="day"><div class="dh"><b>Завтра</b><i>пт, 25 грудня</i></div>${tomorrow?bar(TM)+ticks+`<div class="chips">${chip('09:00–12:00')}${chip('18:30–21:30')}</div>`:'<div class="none">Графік ще не опубліковано</div>'}</div></div>
+ <div class="box al"><span>Сповіщати</span><span class="v">за 15 хв ${ic('chev',13)}<span class="sw ${alert?'':'offs'}"></span></span></div>
+ <div class="foot">${foot||'Оновлено о 12:41. Планові графіки АТ «Запоріжжяобленерго», без аварійних відключень.'}</div></div>`;
+}
+// widgets
+function wS({st='Світло є',name='Дім · 3.1',now=12.77,segs=T,until='до 17:00',left='4 год 14 хв',off=false,offline=false}={}){
+ return `<div class="w s"><div class="wt">${off?ic('nobolt',17,2.2):fbolt(16,'var(--tint)')}<span class="badge">${name}</span></div>
+ <div class="wst" style="font-size:18px;margin-top:14px">${st}</div><div class="wsub" style="margin-top:2px">${offline?'<span class="dot"></span>дані за 09:15':until}</div>
+ <div class="big" style="margin-top:2px;font-size:23px">${left}</div><div style="margin-top:10px">${bar(segs,now,10,4,2)}</div></div>`;
+}
+function wM({st='Світло є',sub='до 17:00 · ще 4 год 14 хв',name='Дім · 3.1',now=12.77,segs=T,chips=[chip('17:00–20:30')],off=false}={}){
+ return `<div class="w m"><div class="wt" style="align-items:flex-start"><div><div class="wst" style="font-size:24px">${st}</div><div class="wsub">${sub}</div></div><span class="badge">${name}</span></div>
+ <div>${bar(segs,now,18,6,3)}</div><div style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--label2)">Без світла ${chips.join('')}</div></div>`;
+}
+function wL({}={}){
+ return `<div class="w l"><div class="wt" style="align-items:flex-start"><div><div class="wst" style="font-size:26px">Світло є</div><div class="wsub" style="font-size:13px">до 17:00 · ще 4 год 14 хв</div></div><span class="badge">Дім · 3.1</span></div>
+ <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:650">Сьогодні</b><span style="color:var(--label2)">чт, 24 грудня</span></div>
+ <div style="margin-top:8px">${bar(T,12.77,18,6,3)}</div>${ticks}<div class="chips">${chip('06:00–09:00','past')}${chip('17:00–20:30')}${chip('20:30–21:00 можливе','mb')}</div>
+ <div style="height:.5px;background:var(--sep);margin:16px 0 14px"></div>
+ <div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:650">Завтра</b><span style="color:var(--label2)">пт, 25 грудня</span></div>
+ <div style="margin-top:8px">${bar(TM,null,18,6,3)}</div>${ticks}<div class="chips">${chip('09:00–12:00')}${chip('18:30–21:30')}</div><div style="margin-top:auto;font-size:11px;color:var(--label2)">Оновлено о 12:41</div></div>`;
+}
+const menubar=(item,dark=false)=>`<div class="mbar"><div class="l"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path d="M11.6 8.5c0-2 1.6-2.9 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C3.4 4 2 4.8 1.3 6.1c-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7s1.6.7 2.7.7c1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4 0 0-2.3-.9-2.3-3.8zM9.6 2.6c.6-.7 1-1.6.9-2.6-.8 0-1.8.6-2.4 1.3-.5.6-1 1.6-.9 2.5.9.1 1.8-.5 2.4-1.2z"/></svg><span>Finder</span><span>Файл</span><span>Правка</span><span>Перегляд</span><span>Вікно</span></div>
+ <div class="r">${item}<svg width="17" height="12" viewBox="0 0 18 13" fill="currentColor"><path d="M9 2.6c2.6 0 5 1 6.8 2.7l1.3-1.3A11.4 11.4 0 009 .7 11.4 11.4 0 00.9 4l1.3 1.3A9.6 9.6 0 019 2.6zm0 3.8c1.6 0 3 .6 4.1 1.6l1.3-1.3A7.6 7.6 0 009 4.5c-2 0-4 .8-5.4 2.2L4.9 8c1.1-1 2.5-1.6 4.1-1.6zM9 10.2l2.2-2.2a3.2 3.2 0 00-4.4 0z"/></svg><svg width="26" height="12" viewBox="0 0 28 13"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".5"/><rect x="2.5" y="2.5" width="17" height="8" rx="2.2" fill="currentColor"/></svg><svg width="16" height="14" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="7" rx="3.5"/><rect x="2" y="11" width="20" height="7" rx="3.5"/><circle cx="17.5" cy="5.5" r="1.5" fill="currentColor"/><circle cx="6.5" cy="14.5" r="1.5" fill="currentColor"/></svg><span>Чт 24 груд.  ${dark?'18:16':'12:46'}</span></div></div>`;
+const mItem=(on=true,txt='до 17:00',act=false)=>`<div class="mi ${act?'act':''}">${on?fbolt(14):ic('nobolt',15,2.4)}${txt?`<span>${txt}</span>`:''}</div>`;
+
+let h='';
+// ROW 1: hero desktop
+h+=`<div class="sec"><h2>1 · Світлограф на Mac: значок у рядку меню, панель і віджети на робочому столі</h2>
+<div class="cap">Без вікна і значка в Dock: застосунок живе в рядку меню. Клік по блискавці відкриває панель з тим самим, що на iPhone на екрані «Графік». Віджети ставлять на робочий стіл як звичайні віджети macOS.</div>
+<div class="row"><div class="desk wall1 warm" style="width:1180px;height:720px">${menubar(mItem(true,'до 17:00',true))}
+ <div style="position:absolute;right:236px;top:36px">${popover()}</div>
+ <div style="position:absolute;left:34px;top:62px;display:flex;flex-direction:column;gap:18px">${wM()}<div style="display:flex;gap:24px">${wS()}${wS({st:'Світла немає',name:'Батьки',until:'до 14:00',left:'1 год 14 хв',off:true,segs:[[0,4,'on'],[4,7,'off'],[7,11,'on'],[11,14,'off'],[14,24,'on']]})}</div></div>
+ <div style="position:absolute;left:34px;bottom:30px;display:flex;gap:10px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.35)">Середній і малий віджети, кожен зі своєю адресою</div>
+</div>
+<div style="width:520px">
+ <div class="lbl">Що видно в рядку меню</div><div class="cap">Одна коротка річ, щоб не займати місце. Вибір у Налаштуваннях; за замовчуванням «до котрої».</div>
+ <div class="mbs">
+  <div class="strip wall1"><span class="cap2">Лише значок</span>${mItem(true,'')}</div>
+  <div class="strip wall1"><span class="cap2">До котрої</span>${mItem(true,'до 17:00')}</div>
+  <div class="strip wall1"><span class="cap2">Скільки лишилось</span>${mItem(true,'4 год 14 хв')}</div>
+  <div class="strip wall1"><span class="cap2">Світла немає</span>${mItem(false,'до 20:30')}</div>
+  <div class="strip wall1"><span class="cap2">Може не бути</span><div class="mi">${fbolt(14)}<span>до 21:00?</span></div></div>
+  <div class="strip wall2" style="color:#fff"><span class="cap2" style="color:rgba(255,255,255,.7)">Темний рядок меню</span>${mItem(true,'до 17:00')}</div>
+ </div>
+ <div class="lbl" style="margin-top:30px">Сповіщення</div><div class="cap">Як на iPhone: за вибраний час до відключення і коли світло мають дати.</div>
+ <div class="ntf"><div class="appi">${fbolt(20,'#fff')}</div><div style="flex:1"><b>Світлограф</b><small>зараз</small><p>Дім: відключення о 17:00, за 15 хв</p></div></div>
+ <div class="ntf" style="margin-top:10px"><div class="appi">${fbolt(20,'#fff')}</div><div style="flex:1"><b>Світлограф</b><small>20:15</small><p>Дім: світло мають дати о 20:30</p></div></div>
+ <div class="lbl" style="margin-top:30px">Меню «⋯» у панелі</div>
+ <div class="warm"><div class="grp" style="width:250px;font-size:13.5px;padding:5px 0;border-radius:12px">${['Оновити','Налаштування…','Про Світлограф','—','Вийти'].map(t=>t=='—'?'<div style="height:.5px;background:var(--sep);margin:5px 12px"></div>':`<div style="padding:5px 14px;display:flex;justify-content:space-between">${t}<span style="color:var(--label3)">${t=='Оновити'?'⌘R':t=='Налаштування…'?'⌘,':t=='Вийти'?'⌘Q':''}</span></div>`).join('')}</div></div>
+</div></div></div>`;
+
+// ROW 2: popover states
+const addrList=`<div class="pop">${head('Дім',true)}
+ <div class="box" style="padding:6px">
+ ${[['bolt','Дім','Соборна, 120 · черга 3.1',1],['nobolt','Батьки','Металургів, 8 · черга 5.2',0],['bolt','Робота','Перемоги, 64 · черга 1.2',0]].map(([i,n,a,s])=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:12px;${s?'background:var(--sel)':''}"><div class="pw" style="background:${i=='bolt'?'var(--peach)':'var(--rose)'};color:${i=='bolt'?'var(--onPeach)':'var(--onRose)'}">${ic(i,15)}</div><div style="flex:1"><div style="font-size:14px;font-weight:650">${n}</div><div style="font-size:12px;color:var(--label2)">${a}</div></div>${s?`<span style="color:var(--tint)">${ic('check',16,2.4)}</span>`:''}<span style="color:var(--label2)">${ic('pencil',15)}</span></div>`).join('')}
+ <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 2px 2px;height:36px;border-radius:12px;background:var(--tint);color:#fff;font-size:13.5px;font-weight:650">${ic('plus',15,2.4)}Додати адресу</div></div>
+ <div style="opacity:.35;filter:blur(1.5px);pointer-events:none"><div class="now" style="margin-top:8px"><div class="t">ЗАРАЗ<span>черга 3.1</span></div><div class="s">Світло є</div><div class="d">до 17:00 · ще 4 год 14 хв</div></div></div></div>`;
+const addNew=`<div class="pop">
+ <div class="ph" style="padding-left:2px"><div class="wm" style="font-size:15px;gap:4px;font-weight:700">${ic('back',18)}Нова адреса</div><div></div></div>
+ <div class="seg" style="margin:0 0 10px;justify-content:stretch"><div class="on" style="flex:1;text-align:center">За адресою</div><div style="flex:1;text-align:center">За чергою</div></div>
+ <div class="box" style="padding:0"><div class="gr" style="gap:8px;justify-content:flex-start;color:var(--label)">${ic('search',15)}<span>Собор</span><span style="width:1.5px;height:16px;background:var(--tint);margin-left:-6px"></span></div></div>
+ <div class="box" style="padding:4px 0">${['Соборний проспект','Соборна вулиця (Балабине)'].map((t,i)=>`<div class="gr" style="${i?'':'background:var(--sel);border-radius:10px;margin:0 4px'}">${t}<span class="v" style="font-size:12px">${i?'смт Балабине':'Запоріжжя'}</span></div>`).join('')}</div>
+ <div style="font-size:12px;font-weight:650;color:var(--label2);margin:12px 6px 6px">Будинок</div>
+ <div class="box" style="padding:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${['100','102','104','108','112','118','120','120А','122','124','128','130'].map(t=>`<div style="text-align:center;padding:6px 0;border-radius:8px;font-size:12.5px;font-weight:600;${t=='120'?'background:var(--tint);color:#fff':'background:var(--fill)'}">${t}</div>`).join('')}</div>
+ <div style="font-size:12px;font-weight:650;color:var(--label2);margin:12px 6px 6px">Назва, необовʼязково</div>
+ <div class="box" style="padding:0"><div class="gr" style="color:var(--label3)">Наприклад, Дача</div></div>
+ <div class="chips" style="margin:8px 2px 0">${['Робота','Дача'].map(t=>`<span class="chip" style="background:var(--fill);color:var(--label)">${t}</span>`).join('')}</div>
+ <div style="display:flex;align-items:center;justify-content:center;margin-top:12px;height:38px;border-radius:12px;background:var(--tint);color:#fff;font-size:14px;font-weight:650">Додати · черга 3.1</div></div>`;
+h+=`<div class="sec"><h2>2 · Панель: стани і адреси</h2><div class="cap">Панель відкривається з рядка меню і закривається кліком повз неї. Усе про адреси робиться тут, як на iPhone: список, додавання, перейменування і видалення (через олівець).</div>
+<div class="row p">
+<div><div class="lbl">a · Світла немає, офлайн, темна тема</div><div class="cap">Рядок меню: перекреслена блискавка «до 20:30».</div><div class="warmdark">${popover({st:'off',now:18.27,chipsT:[chip('06:00–09:00','past'),chip('17:00–20:30'),chip('20:30–21:00 можливе','mb')],foot:'<span class="dot"></span><b>Офлайн · дані за 16:05.</b> Натисніть, щоб спробувати ще. Планові графіки АТ «Запоріжжяобленерго», без аварійних відключень.'})}</div></div>
+<div><div class="lbl">b · Може не бути</div><div class="cap">Завтрашнього графіка ще немає.</div><div class="warm">${popover({st:'mb',now:20.77,chipsT:[chip('06:00–09:00','past'),chip('17:00–20:30','past'),chip('20:30–21:00 можливе','mb')],tomorrow:false,foot:'Оновлено о 20:41. Планові графіки АТ «Запоріжжяобленерго», без аварійних відключень.'})}</div></div>
+<div><div class="lbl">c · Мої адреси</div><div class="cap">Кнопка адреси розгортається в список. Коло зліва лише про світло.</div><div class="warm">${addrList}</div></div>
+<div><div class="lbl">d · Нова адреса</div><div class="cap">Відкривається в тій самій панелі. Стрілки і Enter працюють.</div><div class="warm">${addNew}</div></div>
+</div></div>`;
+
+// ROW 3: settings window
+const tabs=(on)=>`<div class="tabs">${[['gear','Загальне'],['tiles','Віджети і тема']].map(([i,t])=>`<div class="${t==on?'on':''}">${ic(i,22,1.7)}${t}</div>`).join('')}</div>`;
+const themeTiles=[['Тепла пастель','#FFF7F0','#F4A06B','#F9D2D2',1],['Рожева','#FFF5F8','#EE7FB0','#E9D6F0'],['Синьо-жовта','#F3F6FB','#F5C518','#1F4E9C'],['Мʼята','#F1F8F4','#5DBE95','#F3D2C8'],['Тепла пастель','#2A211C','#FFB98C','#6E2A2E',0,'темна'],['Червоно-чорна','#120B0B','#E2363F','#3A1D1F',0,'темна'],['Неон 2077','#0C0F0C','#3BFF7A','#C2187A',0,'темна'],['Пустка 2049','#17110B','#F2A33A','#1E8C8C',0,'темна']];
+const winWidgets=`<div class="win warm" style="width:760px"><div class="tb"><div class="lights"><i></i><i></i><i></i></div><div class="ttl">Віджети і тема</div>${tabs('Віджети і тема')}</div>
+<div class="pane"><div class="gh"><span>Віджет</span></div>
+<div class="stage"><div style="height:182px;display:flex;align-items:center">${wM()}</div><div class="seg" style="margin-top:14px;background:rgba(255,255,255,.4)"><div>Малий</div><div class="on">Середній</div><div>Великий</div></div></div>
+<div class="hint">${ic('q',15)}Як додати віджет на робочий стіл</div>
+<div class="gh" style="margin-top:22px"><span>Тема</span><span style="font-weight:500">застосунок і віджет</span></div>
+<div class="themes">${themeTiles.map(([n,bg,a,b,on,d])=>`<div class="th ${on?'on':''}"><div class="sw3" style="background:${bg};box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)"><i style="background:${a}"></i><i style="background:${b};flex:.5"></i><i style="background:${a}"></i></div>${n}${d?`<em>${d}</em>`:''}</div>`).join('')}</div>
+<div class="note">На Mac усі вісім тем вміщаються одразу, тож «Усі теми» не потрібна.</div></div></div>`;
+const winGeneral=`<div class="win warm" style="width:620px"><div class="tb"><div class="lights"><i></i><i></i><i></i></div><div class="ttl">Загальне</div>${tabs('Загальне')}</div>
+<div class="pane"><div class="gh"><span>Рядок меню</span></div><div class="grp">
+<div class="gr">Показувати<div class="seg"><div>Значок</div><div class="on">До котрої</div><div>Скільки лишилось</div></div></div></div>
+<div class="gh"><span>Система</span></div><div class="grp">
+<div class="gr">Відкривати під час входу в систему<span class="sw"></span></div>
+<div class="gr">Оновлювати графік<span class="v">кожні 15 хв ${ic('chev',13)}</span></div></div>
+<div class="note">Сповіщення вмикаються в панелі, поруч із графіком, як на iPhone.</div>
+<div class="gh" style="margin-top:22px"><span>Про застосунок</span></div><div class="grp"><div class="gr">Світлограф 1.0.0<span class="v">svitlograph.zgv2.dev · support@zgv2.dev</span></div></div></div></div>`;
+h+=`<div class="sec"><h2>3 · Налаштування</h2><div class="cap">Окреме вікно з «⋯ → Налаштування…» або ⌘,. Друга вкладка iPhone «Віджет» живе тут, бо на Mac немає таб-бару. Вікно стандартне, у кольорах вибраної теми.</div>
+<div class="row">${winWidgets}${winGeneral}</div></div>`;
+
+// ROW 4: widgets
+h+=`<div class="sec"><h2>4 · Віджети на робочому столі</h2><div class="cap">Малий, середній і великий. Кожен показує свою адресу (вибирається в «Змінити віджет»). Коли поверх робочого столу відкриті вікна, macOS сам робить віджети одноколірними і напівпрозорими: тоді світло = повна смуга, відключення = порожня, можливе = контур.</div>
+<div class="row" style="align-items:flex-end">
+ <div><div class="lbl">Повноколірний вигляд</div><div class="cap">Великий показує сьогодні і завтра.</div><div class="warm" style="display:flex;gap:20px;align-items:flex-end">${wL()}<div style="display:flex;flex-direction:column;gap:20px">${wM()}<div style="display:flex;gap:24px">${wS({st:'Може не бути',until:'до 21:00',left:'14 хв',now:20.77})}${wS({offline:true,now:12.77})}</div></div></div></div>
+</div>
+<div class="row">
+ <div><div class="lbl">Темна тема</div><div class="cap">&nbsp;</div><div class="desk wall2 warmdark" style="width:620px;height:250px;display:flex;gap:24px;align-items:center;justify-content:center">${wM({st:'Світла немає',sub:'увімкнуть о 20:30 · ще 2 год 14 хв',now:18.27})}${wS({st:'Світла немає',until:'до 20:30',left:'2 год 14 хв',off:true,now:18.27})}</div></div>
+ <div><div class="lbl">Коли поверх відкриті вікна</div><div class="cap">Кольори задає macOS, ми лише даємо форму смуги.</div><div class="desk wall1 warm mono" style="width:620px;height:250px;display:flex;gap:24px;align-items:center;justify-content:center">${wM().replace(/sg off/g,'sg off')}${wS({st:'Світла немає',name:'Батьки',until:'до 14:00',left:'1 год 14 хв',off:true,segs:[[0,4,'on'],[4,7,'off'],[7,11,'on'],[11,14,'off'],[14,24,'on']]})}</div></div>
+ <div style="width:420px"><div class="lbl">Адресу видалено</div><div class="cap">Натискання відкриває панель.</div><div class="warm"><div class="w s" style="display:flex;flex-direction:column;justify-content:space-between"><span style="color:var(--tint)">${ic('pin',20)}</span><div style="font-size:14px;font-weight:700;line-height:1.3">Адресу видалено. Натисніть, щоб вибрати іншу</div></div></div></div>
+</div></div>`;
+document.getElementById('root').innerHTML=h;
+</script></body></html>
