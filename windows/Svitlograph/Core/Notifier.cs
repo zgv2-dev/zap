@@ -32,17 +32,18 @@ public static class Notifier
                     var fireAt = start.AddMinutes(-lead);
                     if (fireAt <= now.AddSeconds(5)) continue; // already inside the lead time
                     var tag = $"{a.Id[..8]}{start.ToUnixTimeSeconds() % 100000000}";
-                    var toast = new ScheduledToastNotification(Xml(a, start, run, kind, lead), fireAt)
+                    // Windows fires these by the PC's clock, so shift corrected times back onto it.
+                    var toast = new ScheduledToastNotification(Xml(a, start, run, kind, lead), Clock.ToSystem(fireAt))
                     {
                         Group = Group,
                         Tag = tag[..Math.Min(tag.Length, 16)],
-                        ExpirationTime = start.AddMinutes(Math.Max(30, (run.ToSlot - run.FromSlot) * 30)),
+                        ExpirationTime = Clock.ToSystem(start.AddMinutes(Math.Max(30, (run.ToSlot - run.FromSlot) * 30))),
                     };
                     notifier.AddToSchedule(toast);
                     count++;
                 }
             }
-            Log.Write($"notifications scheduled: {count} (lead {lead} min)");
+            Log.Write($"notifications scheduled: {count} (lead {lead} min, clock offset {Clock.Offset.TotalSeconds:0} s)");
         }
         catch (Exception e) { Log.Write("notifier: " + e.Message); }
     }

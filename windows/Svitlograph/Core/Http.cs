@@ -41,7 +41,10 @@ public static class Http
 
     static async Task<string> SendAsync(HttpRequestMessage req, CancellationToken ct)
     {
-        using var resp = await Client.SendAsync(req, ct);
+        var sent = Clock.PcUtc;
+        using var resp = await Client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+        try { Clock.Observe(resp.Headers.Date, sent, Clock.PcUtc); }
+        catch (Exception e) { Log.Write("clock: " + e.Message); }
         if (!resp.IsSuccessStatusCode) throw new HttpFailure($"HTTP {(int)resp.StatusCode}");
         var bytes = await resp.Content.ReadAsByteArrayAsync(ct);
         if (bytes.Length == 0) throw new HttpFailure("Порожня відповідь сервера");

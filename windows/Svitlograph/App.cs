@@ -79,7 +79,7 @@ static class WidgetOnly
                 if (empty >= 3) break;
             }
             catch (Exception e) { Log.Write("widget-only: " + e.Message); }
-            var n = DateTime.UtcNow;
+            var n = DataService.Now.UtcDateTime;
             Thread.Sleep(TimeSpan.FromSeconds(60 - n.Second) - TimeSpan.FromMilliseconds(n.Millisecond) + TimeSpan.FromMilliseconds(200));
         }
         ComServer.Revoke();
@@ -172,6 +172,7 @@ public sealed class App : Application, IXamlMetadataProvider
 
         Host.Init(OpenPanel, OpenSettings, AddAddress, Quit);
         D.Changed += () => Post(OnDataChanged);
+        Clock.Changed += () => Post(OnDataChanged);
         WidgetProvider.OpenApp = cmd => Post(() => Handle(cmd.StartsWith("panel") ? "action=open&address=" + cmd[(cmd.IndexOf(':') + 1)..] : "--cmd " + cmd));
         ComServer.Register();
 
@@ -217,7 +218,7 @@ public sealed class App : Application, IXamlMetadataProvider
 
     void ScheduleMinute()
     {
-        var n = DateTime.UtcNow;
+        var n = DataService.Now.UtcDateTime;
         _minute.Interval = TimeSpan.FromSeconds(60 - n.Second) - TimeSpan.FromMilliseconds(n.Millisecond) + TimeSpan.FromMilliseconds(150);
         _minute.Start();
     }

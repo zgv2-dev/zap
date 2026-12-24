@@ -156,15 +156,15 @@ public sealed partial class WidgetProvider : IWidgetProvider, IWidgetProvider2
             var now = DataService.Now;
             string card;
             if (w.Customizing)
-                card = Cards.Customize(d.Settings.Addresses, w.AddressId ?? d.Selected?.Id, p);
+                card = Cards.Customize(d.Settings.Addresses, w.AddressId ?? d.Selected?.Id, p, w.Size);
             else if (d.Settings.Addresses.Count == 0)
-                card = Cards.Message("Немає адрес", "Додайте адресу в Світлографі, і віджет покаже її графік.", p, "add");
+                card = Cards.Message("Немає адрес", "Додайте адресу в Світлографі, і віджет покаже її графік.", p, "add", w.Size);
             else
             {
                 w.AddressId ??= d.Selected?.Id;
                 var a = d.Settings.Addresses.FirstOrDefault(x => x.Id == w.AddressId);
                 card = a is null
-                    ? Cards.Message("Адресу видалено", "Торкніться, щоб вибрати іншу.", p, "customize")
+                    ? Cards.Message("Адресу видалено", "Торкніться, щоб вибрати іншу.", p, "customize", w.Size)
                     : Cards.Status(a, w.Size, p, now);
             }
             if (!force && card == w.LastCard) return;

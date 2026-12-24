@@ -91,7 +91,7 @@ public static class Cards
         var todayBar = Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні", "medium");
 
         if (size == "small")
-            return Wrap(Card(bg, header, state, subline, todayBar), a);
+            return Wrap(Card(bg, header, state, subline, todayBar), a, size);
 
         string Times(DaySchedule? day, DateTimeOffset? at) =>
             day is null ? "Графік ще не опубліковано"
@@ -114,7 +114,7 @@ public static class Cards
         var tomorrowBar = tomorrow is null ? null : Image(BarImage.DataUri(tomorrow, p, null, bg, barW, 12), "Завтра");
 
         if (size == "medium")
-            return Wrap(Card(bg, header, state, subline, tRow, Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні"), mRow, tomorrowBar), a);
+            return Wrap(Card(bg, header, state, subline, tRow, Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні"), mRow, tomorrowBar), a, size);
 
         var foot = Text(d.Offline && d.HasData
             ? $"Офлайн · дані за {Texts.DataTime(d.Cache.FetchedAt, now)}. {Texts.Source}."
@@ -126,30 +126,39 @@ public static class Cards
             Column("stretch", new JsonObject { ["type"] = "TextBlock", ["text"] = "24", ["size"] = "small", ["isSubtle"] = true, ["horizontalAlignment"] = "right", ["color"] = darkBg ? "light" : "dark" }));
         ticks["spacing"] = "none";
         return Wrap(Card(bg, header, state, subline, tRow, Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні"), ticks,
-            mRow, tomorrowBar, foot), a);
+            mRow, tomorrowBar, foot), a, size);
     }
 
-    static string Wrap(JsonObject card, SavedAddress? a)
+    static string Wrap(JsonObject card, SavedAddress? a, string? size)
     {
         card["selectAction"] = Execute("open");
-        return card.ToJsonString();
+        return Fill(card, size).ToJsonString();
     }
 
-    public static string Message(string title, string text, Pal p, string verb)
+    /// The board centres a card that is shorter than the widget and leaves the rest in its own grey,
+    /// so the card is made at least as tall as each size (at 100 % scale: ~146, ~300, ~460 px).
+    static JsonObject Fill(JsonObject card, string? size)
+    {
+        var h = size switch { "small" => 150, "medium" => 304, "large" => 464, _ => 0 };
+        if (h > 0) card["minHeight"] = $"{h}px";
+        return card;
+    }
+
+    public static string Message(string title, string text, Pal p, string verb, string? size = null)
     {
         var card = Card(p.Card,
             Text("Світлограф", p, "small", subtle: true, on: p.Card),
             Text(title, p, "medium", "bolder", spacing: "small", on: p.Card),
             Text(text, p, "small", on: p.Card));
         card["selectAction"] = Execute(verb);
-        return card.ToJsonString();
+        return Fill(card, size).ToJsonString();
     }
 
     /// Customize view: which saved address this widget shows.
-    public static string Customize(IReadOnlyList<SavedAddress> list, string? current, Pal p)
+    public static string Customize(IReadOnlyList<SavedAddress> list, string? current, Pal p, string? size = null)
     {
         if (list.Count == 0)
-            return Message("Немає адрес", "Додайте адресу в Світлографі, і віджет покаже її графік.", p, "add");
+            return Message("Немає адрес", "Додайте адресу в Світлографі, і віджет покаже її графік.", p, "add", size);
         var choices = new JsonArray(list.Select(a => (JsonNode)new JsonObject
         {
             ["title"] = a.Detail.Length > 0 && a.Title != a.Detail ? $"{a.Title} · {a.Detail}" : a.Title,
@@ -160,11 +169,12 @@ public static class Cards
             new JsonObject
             {
                 ["type"] = "Input.ChoiceSet", ["id"] = "address", ["style"] = "expanded",
-                ["value"] = current ?? list[0].Id, ["choices"] = choices,
+                // A deleted address is no longer a choice: preselect the first one instead.
+                ["value"] = list.Any(a => a.Id == current) ? current : list[0].Id, ["choices"] = choices,
             });
         card["actions"] = new JsonArray(
             new JsonObject { ["type"] = "Action.Execute", ["title"] = "Зберегти", ["verb"] = "save", ["style"] = "positive" },
             new JsonObject { ["type"] = "Action.Execute", ["title"] = "Скасувати", ["verb"] = "cancel" });
-        return card.ToJsonString();
+        return Fill(card, size).ToJsonString();
     }
 }

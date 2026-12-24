@@ -16,6 +16,8 @@ public sealed class DebugOptions
     public double TextScale { get; set; } = 1;
     /// Steps to skip on a data change, for bisecting ("tray", "widgets", "notify").
     public string Skip { get; set; } = "";
+    /// Pretend the PC's clock is off by this many seconds (to test the server-time correction).
+    public double PcClockSkewSeconds { get; set; }
 
     public static DebugOptions Current { get; private set; } = new();
 
