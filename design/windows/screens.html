@@ -1,0 +1,327 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* Світлограф for Windows: design drawings. Inter stands in for Segoe UI Variable (the real app uses the system font). */
+:root{--primary:#EE9A62;--onp:#3A1A05;--pc:#FFD9BE;--onpc:#4A2208;--sc:#FCE7A8;--onsc:#3E2E00;--surface:#FFF7F0;--card:#FBEDE1;--high:#F6E4D5;--hh:#F0DCCB;--on:#3A2A20;--onv:#7A6557;--out:#D9C6B6;--ec:#F9D2D2;--bar:#F4A06B;--ro:#7a1d22;--yl:#F2B544;--acr:#fff7f0e6}
+.dk{--primary:#FFB98C;--onp:#4A2208;--pc:#6B3B1E;--onpc:#FFE3D0;--sc:#4a3a20;--onsc:#FFE9B8;--surface:#1E1714;--card:#2A211C;--high:#352A24;--hh:#40332c;--on:#F3E6DC;--onv:#c9b5a6;--out:#5a4a40;--ec:#6E2A2E;--bar:#FFB98C;--ro:#FFD9DA;--yl:#FFD27A;--acr:#1e1714eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans",sans-serif;background:#241c18;color:var(--on);padding:48px;width:2480px;-webkit-font-smoothing:antialiased}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{color:#fff;font-size:34px;font-weight:800;letter-spacing:-.5px}
+.intro{color:#d9c7bb;font-size:16px;margin:8px 0 34px;max-width:1500px;line-height:1.5}
+.row{display:flex;gap:40px;align-items:flex-start;margin-bottom:56px}
+.tag{font-size:18px;font-weight:750;color:#fff;margin:0 4px 6px}
+.tag i{display:block;font-style:normal;font-weight:500;font-size:14px;color:#d9c7bb;margin-top:5px;line-height:1.45;max-width:760px}
+.cap{margin-bottom:14px}
+
+/* desktop */
+.desk{width:1180px;height:760px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(150deg,#F7C9A4 0%,#EFA9A0 45%,#C9A6D6 100%)}
+.desk.dkd{background:linear-gradient(160deg,#2c3a55 0%,#3b2c4a 50%,#1c1620 100%)}
+.desk .hills{position:absolute;inset:auto 0 48px 0;height:300px;background:radial-gradient(120% 90% at 30% 100%,#e48c6c88,transparent 60%),radial-gradient(90% 70% at 80% 100%,#b77ab088,transparent 60%)}
+.dkd .hills{background:radial-gradient(120% 90% at 30% 100%,#5a4a8a66,transparent 60%),radial-gradient(90% 70% at 80% 100%,#7a3a5a55,transparent 60%)}
+.tb{position:absolute;left:0;right:0;bottom:0;height:48px;background:#f6efe9e0;backdrop-filter:blur(20px);border-top:1px solid #0000000f;display:flex;align-items:center;padding:0 10px;color:#2a201a}
+.dkd .tb{background:#1d1a1ce6;color:#eee;border-top-color:#ffffff12}
+.tb .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.tb .mid u{display:block;width:36px;height:36px;border-radius:6px;background:#00000010;position:relative}
+.tb .mid u:after{content:"";position:absolute;inset:9px;border-radius:5px;background:var(--c,#8a8a8a)}
+.dkd .tb .mid u{background:#ffffff10}
+.tray{margin-left:auto;display:flex;align-items:center;gap:2px;font-size:12px}
+.tray .ti{width:30px;height:36px;border-radius:5px;display:grid;place-items:center;opacity:.85}
+.tray .ti.me{opacity:1}
+.tray .ti.act{background:#00000012}.dkd .tray .ti.act{background:#ffffff18}
+.tray .clk{text-align:right;line-height:1.3;padding:0 8px;font-size:12px}
+.tray .sys{display:flex;gap:9px;padding:0 9px;height:36px;align-items:center;border-radius:5px}
+/* tray glyph */
+.tg{width:20px;height:20px;position:relative}
+.tg svg{width:20px;height:20px}
+.tg .dot{position:absolute;right:-1px;bottom:0;width:8px;height:8px;border-radius:5px;box-shadow:0 0 0 1.5px var(--tbbg,#f6efe9)}
+.dkd .tg .dot,.trayd .tg .dot{--tbbg:#1d1a1c}
+
+/* flyout */
+.fly{width:380px;background:var(--acr);backdrop-filter:blur(30px) saturate(1.3);border-radius:10px;box-shadow:0 16px 48px #2a150a40,0 0 0 1px #3a2a2018;color:var(--on);overflow:hidden;position:relative}
+.dk.fly,.dk .fly{box-shadow:0 16px 48px #0008,0 0 0 1px #ffffff14}
+.desk .fly{position:absolute;right:12px;bottom:60px}
+.fh{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 16px}
+.wm{font-size:15px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.wm svg{color:var(--yl)}
+.combo{margin-left:auto;height:32px;border-radius:6px;padding:0 8px 0 10px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;background:var(--high);box-shadow:inset 0 -1px 0 #3a2a2022,0 0 0 1px #3a2a2012}
+.dk .combo{box-shadow:inset 0 -1px 0 #ffffff1a,0 0 0 1px #ffffff10}
+.ibtn{width:32px;height:32px;border-radius:6px;display:grid;place-items:center;color:var(--onv)}
+.ibtn.hv{background:var(--high)}
+.fb{padding:2px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.hero{background:var(--pc);border-radius:8px;padding:14px 16px 14px;color:var(--onpc)}
+.hero .k{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.6px;opacity:.75;text-transform:uppercase}
+.hero .k span{text-transform:none;letter-spacing:0}
+.hero .big{font-size:30px;font-weight:850;letter-spacing:-.8px;margin-top:2px;line-height:1.15}
+.hero .s{font-size:14px;font-weight:600;margin-top:3px}
+.hero.nf{background:var(--ec);color:var(--ro)}
+.hero.nm{background:color-mix(in srgb,var(--yl) 34%,var(--card));color:var(--on)}
+.sec{background:var(--card);border-radius:8px;padding:12px 14px}
+.dr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.dr b{font-size:13.5px;font-weight:700}.dr span{font-size:12px;color:var(--onv)}
+.bar{height:16px;display:flex;gap:2px;position:relative}
+.bar u{display:block;height:100%;border-radius:3px}
+.bar u:first-child{border-radius:8px 3px 3px 8px}.bar u:last-child{border-radius:3px 8px 8px 3px}
+.bar .l{background:var(--bar)}
+.bar .o{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--ro) 30%,transparent) 4px 6px),var(--ec)}
+.bar .m{background:color-mix(in srgb,var(--yl) 30%,var(--card));box-shadow:inset 0 0 0 1.5px var(--yl)}
+.bar .p{opacity:.45}
+.nl{position:absolute;top:-4px;height:24px;width:3px;border-radius:2px;background:var(--on);margin-left:-1.5px;box-shadow:0 0 0 2px var(--card)}
+.tk{display:flex;justify-content:space-between;font-size:10.5px;color:var(--onv);margin:4px 1px 8px}
+.times{display:flex;flex-wrap:wrap;gap:5px}
+.tm{font-size:12px;font-weight:650;padding:4px 8px;border-radius:5px;background:var(--ec);color:var(--ro)}
+.tm.mb{background:color-mix(in srgb,var(--yl) 28%,var(--card));color:var(--on);box-shadow:inset 0 0 0 1.5px var(--yl)}
+.tm.past{opacity:.45;text-decoration:line-through}
+.none{font-size:12.5px;color:var(--onv)}
+.srow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:8px;padding:10px 14px}
+.srow .t{flex:1}.srow .t b{display:block;font-size:13.5px;font-weight:600}.srow .t s{text-decoration:none;font-size:12px;color:var(--onv)}
+/* Windows toggle */
+.tgl{width:40px;height:20px;border-radius:10px;background:var(--primary);position:relative;flex:none}
+.tgl:after{content:"";position:absolute;right:4px;top:4px;width:12px;height:12px;border-radius:6px;background:var(--onp)}
+.tgl.off{background:transparent;box-shadow:inset 0 0 0 1px var(--onv)}
+.tgl.off:after{left:4px;right:auto;background:var(--onv)}
+.foot{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--onv);padding:2px 4px 0;line-height:1.4}
+.foot .wd{width:7px;height:7px;border-radius:4px;background:var(--yl);flex:none}
+.fbar{display:flex;align-items:center;border-top:1px solid #3a2a2014;padding:6px 8px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.dk .fbar{border-top-color:#ffffff10}
+.fbar .lnk{font-size:12.5px;font-weight:600;color:var(--onv);display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:5px}
+.fbar .sp{flex:1}
+
+/* address list */
+.dd{position:absolute;right:12px;top:48px;width:300px;background:var(--surface);border-radius:8px;box-shadow:0 12px 32px #2a150a38,0 0 0 1px #3a2a2018;padding:4px;z-index:3}
+.dk .dd{box-shadow:0 12px 32px #000a,0 0 0 1px #ffffff14}
+.ai{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;position:relative}
+.ai.sel{background:var(--high)}
+.ai.sel:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--primary)}
+.ai .lead{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--pc);color:var(--onpc)}
+.ai .lead.no{background:var(--ec);color:var(--ro)}
+.ai .t{flex:1}.ai .t b{display:block;font-size:13.5px}.ai .t s{text-decoration:none;font-size:11.5px;color:var(--onv)}
+.ai .ok{color:var(--onv)}
+.sepl{height:1px;background:#3a2a2014;margin:4px 6px}.dk .sepl{background:#ffffff12}
+.addi{display:flex;align-items:center;gap:10px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--on)}
+
+/* tooltip */
+.tip{background:#f9f6f3;color:#2a201a;font-size:12.5px;padding:7px 10px;border-radius:6px;box-shadow:0 6px 18px #0003,0 0 0 1px #0000000f;line-height:1.4;white-space:nowrap}
+.trayd .tip{background:#2b2b2b;color:#eee;box-shadow:0 6px 18px #0008,0 0 0 1px #ffffff18}
+
+/* toast */
+.toast{position:absolute;right:12px;bottom:60px;width:364px;background:#2a2624ee;backdrop-filter:blur(30px);border-radius:8px;box-shadow:0 16px 40px #0009,0 0 0 1px #ffffff14;color:#eee;padding:12px 14px 14px}
+.toast .tth{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfc6c0}
+.toast .tth .ap{width:16px;height:16px;border-radius:4px;background:#F2B544;display:grid;place-items:center;color:#3a2a20}
+.toast .tth .x{margin-left:auto;opacity:.7}
+.toast b{display:block;font-size:14px;margin-top:10px}
+.toast p{font-size:13px;color:#d8cfc9;margin-top:3px;line-height:1.4}
+.toast .bt{display:flex;gap:8px;margin-top:12px}
+.toast .bt div{flex:1;height:32px;border-radius:5px;background:#ffffff14;display:grid;place-items:center;font-size:13px;font-weight:600}
+
+/* panel holder */
+.row>div{flex:none}
+.pan{width:fit-content;padding:28px;border-radius:14px;background:linear-gradient(150deg,#F7C9A4,#EFA9A0 50%,#C9A6D6)}
+.pan.pd{background:linear-gradient(160deg,#2c3a55,#3b2c4a 50%,#1c1620)}
+.pan .fly{position:relative}
+
+/* tray states */
+.ts{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}
+.ts .chip{height:40px;padding:0 10px;border-radius:6px;background:#f6efe9e0;display:flex;align-items:center;gap:12px}
+.trayd .ts .chip{background:#1d1a1ce6;color:#eee}
+.ts .lbl{font-size:13px;color:#3a2a20;font-weight:600}
+.trayd .ts .lbl{color:#eee}
+.ts .lbl s{text-decoration:none;font-weight:500;display:block;font-size:12px;opacity:.75;margin-top:2px}
+
+/* settings window */
+.win{width:820px;border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:0 20px 60px #0008,0 0 0 1px #ffffff14;color:var(--on);position:relative}
+.ttl{height:40px;display:flex;align-items:center;padding-left:14px;gap:8px;font-size:12.5px;background:color-mix(in srgb,var(--surface) 70%,var(--hh))}
+.ttl svg{color:var(--yl)}
+.ttl .wc{margin-left:auto;display:flex}.ttl .wc span{width:46px;height:40px;display:grid;place-items:center;color:var(--onv)}
+.wbody{display:flex}
+.nav{width:230px;padding:10px 6px;background:color-mix(in srgb,var(--surface) 70%,var(--hh))}
+.nav div{height:38px;border-radius:5px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:13.5px;color:var(--on);position:relative}
+.nav div.on{background:var(--high);font-weight:600}
+.nav div.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--primary)}
+.main{flex:1;padding:24px 32px 32px;display:flex;flex-direction:column;gap:4px}
+.main h2{font-size:26px;font-weight:700;letter-spacing:-.3px;margin-bottom:14px}
+.main h3{font-size:13.5px;font-weight:650;margin:18px 2px 8px}
+.card{background:var(--card);border-radius:6px;padding:14px 16px;display:flex;align-items:center;gap:14px;min-height:62px}
+.card .ic{width:20px;color:var(--onv)}
+.card .t{flex:1}.card .t b{display:block;font-size:13.5px;font-weight:600}.card .t s{text-decoration:none;font-size:12px;color:var(--onv);display:block;margin-top:2px}
+.card.first{border-radius:6px 6px 2px 2px}.card.mid{border-radius:2px;margin-top:-2px}.card.last{border-radius:2px 2px 6px 6px;margin-top:-2px}
+.card .lead{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:var(--pc);color:var(--onpc)}
+.card .lead.no{background:var(--ec);color:var(--ro)}
+.btn{height:32px;border-radius:5px;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;background:var(--high);box-shadow:inset 0 -1px 0 #3a2a2022,0 0 0 1px #3a2a2012}
+.btn.acc{background:var(--primary);color:var(--onp);box-shadow:inset 0 -1px 0 #0002}
+.btn.sub{background:transparent;box-shadow:none;color:var(--onv);padding:0 8px}
+.themes{display:flex;gap:10px;flex-wrap:wrap}
+.th{width:117px;background:var(--card);border-radius:6px;padding:6px 6px 8px;border:2px solid transparent}
+.th.sel{border-color:var(--primary)}
+.th .mw{border-radius:5px;padding:7px 8px}.th .mw b{display:block;font-size:11px;font-weight:800}.th .mw .mb{display:flex;gap:2px;height:6px;margin-top:6px}.th .mw .mb u{display:block;border-radius:2px}
+.th .n{font-size:12px;font-weight:600;margin:6px 4px 0}.th .n s{text-decoration:none;color:var(--onv);font-weight:500}
+/* dialog */
+.scrim{position:absolute;inset:40px 0 0 0;background:#2a1a1066}
+.dlg{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:460px;background:var(--surface);border-radius:8px;box-shadow:0 24px 60px #0006,0 0 0 1px #3a2a2018;overflow:hidden}
+.dlg .in{padding:22px 24px 18px}
+.dlg h4{font-size:19px;font-weight:650;margin-bottom:14px}
+.seg{display:flex;background:var(--high);border-radius:6px;padding:3px;gap:3px;margin-bottom:14px}
+.seg div{flex:1;height:30px;border-radius:4px;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--onv)}
+.seg .on{background:var(--surface);color:var(--on);box-shadow:0 1px 3px #3a2a2026}
+.fl{font-size:12.5px;margin:10px 0 5px}
+.inp{height:34px;border-radius:5px;background:#fffdfb;box-shadow:inset 0 0 0 1px #3a2a201c;border-bottom:2px solid #3a2a2040;padding:0 10px;display:flex;align-items:center;font-size:13.5px;color:var(--on)}
+.inp.f{border-bottom-color:var(--primary)}
+.inp.ph{color:var(--onv)}
+.sugg{margin-top:4px;background:var(--surface);border-radius:6px;box-shadow:0 8px 20px #3a2a2026,0 0 0 1px #3a2a2014;padding:3px}
+.sugg div{padding:7px 9px;font-size:13px;border-radius:4px}.sugg div.h{background:var(--high)}
+.houses{display:flex;gap:6px;margin-top:8px}.houses div{height:28px;padding:0 10px;border-radius:5px;background:var(--high);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.houses div.on{background:var(--primary);color:var(--onp)}
+.dlg .ft{background:var(--card);padding:16px 24px;display:flex;gap:8px}
+.dlg .ft .btn{flex:1;justify-content:center}
+.found{margin-top:12px;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--onv)}
+.found b{color:var(--on)}
+
+/* Windows widgets board */
+.wbd{width:740px;padding:22px;border-radius:12px;background:#f3ece6ee;box-shadow:0 20px 60px #0006}
+.wbd .hd{font-size:13px;color:#5a4a40;margin:0 4px 12px;display:flex;justify-content:space-between}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wg{background:var(--card);border-radius:8px;padding:14px 16px;position:relative;color:var(--on)}
+.wg .wt{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--onv);margin-bottom:10px}
+.wg .wt svg{color:var(--yl)}
+.wg .big{font-size:22px;font-weight:850;letter-spacing:-.4px}
+.wg .s{font-size:12.5px;color:var(--onv);margin-top:2px}
+.wg .bar{height:12px;margin-top:12px}
+.wg .nl{height:18px;box-shadow:0 0 0 2px var(--card)}
+.wg.m{grid-column:span 2}
+.badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;background:var(--high);border-radius:5px;padding:3px 7px;color:var(--onv)}
+</style></head><body>
+<h1>Світлограф для Windows</h1>
+<div class="intro">The app lives in the taskbar tray: the bolt shows the power state at a glance, a click opens a small panel with the schedule, and settings sit in their own window. It follows Windows 11 conventions (Mica/acrylic panel, 8 px corners, Windows toggles and dropdowns, system font) with the app's own themes. Drawn with Тепла пастель; the dark versions follow the Windows dark mode or the theme.</div>
+<div id="root"></div>
+<script>
+const I={
+bolt:'<path d="M13.2 3.5L6 13.3h5.2l-.6 7.2L18 10.7h-5.3z"/>',
+boltf:'<path d="M13.2 3.5L6 13.3h5.2l-.6 7.2L18 10.7h-5.3z" fill="currentColor"/>',
+nobolt:'<path d="M10.8 6.8l2.4-3.3-.5 7.2H18l-2 2.7M13.7 16.4l-3.1 4.1.6-7.2H6l1.9-2.6M4.5 4.5l15 15"/>',
+pin:'<path d="M12 21.2c-1 0-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-6 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.4"/>',
+down:'<path d="M7 10c1.5 1.8 3.5 4 5 4s3.5-2.2 5-4"/>',
+up:'<path d="M7 14c1.5-1.8 3.5-4 5-4s3.5 2.2 5 4"/>',
+set:'<path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/>',
+bell:'<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.8h-14z"/><path d="M10.2 20.6c.9.7 2.7.7 3.6 0"/>',
+check:'<path d="M5.5 12.5l4 4 9-9"/>',
+plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+pen:'<path d="M5 19l1-4.2L15.3 5.5a2.2 2.2 0 0 1 3.2 3.2L9.2 18z"/>',
+x:'<path d="M7 7l10 10M17 7L7 17"/>',
+pal:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-1 1.3-2.1-.6-1.2.2-2.4 1.5-2.4h1.9a3.8 3.8 0 0 0 3.8-3.8C20.5 7.3 16.7 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.1"/><circle cx="11" cy="7.6" r="1.1"/><circle cx="15.2" cy="8.4" r="1.1"/>',
+pwr:'<path d="M12 4v7"/><path d="M7.2 7.2a6.8 6.8 0 1 0 9.6 0"/>',
+upd:'<path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M17.5 3.8v3.6h-3.6"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
+open:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 9.5h16"/>',
+wifi:'<path d="M4 9.5a12 12 0 0 1 16 0M7 12.8a7.5 7.5 0 0 1 10 0M10 16a3 3 0 0 1 4 0"/>',
+vol:'<path d="M5 10h3l4-3.5v11L8 14H5z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M17.8 7.5a6.5 6.5 0 0 1 0 9"/>',
+bat:'<rect x="3.5" y="8" width="15" height="8" rx="2.2"/><path d="M21 11v2"/><rect x="5.5" y="10" width="8" height="4" rx="1" fill="currentColor" stroke="none"/>',
+chev:'<path d="M8 14c1.5-1.8 2.8-3.5 4-3.5s2.5 1.7 4 3.5"/>',
+grid:'<rect x="3" y="3.5" width="18" height="7.7" rx="3"/><rect x="3" y="14.2" width="7.6" height="6.8" rx="2.6"/><rect x="13.4" y="14.2" width="7.6" height="6.8" rx="2.6"/>',
+};
+const ic=(n,s=18,st='')=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" style="${st}">${I[n]}</svg>`;
+
+// bar: segments [start,end,type] type l=light o=outage m=maybe; past flag p
+function bar(segs,now){let h='<div class="bar">';for(const [a,b,t,p] of segs)h+=(now!=null&&b<=now?`<u class="${t} p" style="flex:${b-a}"></u>`:'')+(now!=null&&b<=now?'':`<u class="${t}${p?' p':''}" style="flex:${b-a}"></u>`);if(now!=null)h+=`<span class="nl" style="left:${now/24*100}%"></span>`;return h+'</div>'}
+const ticks='<div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+const TODAY=[[0,6,'l',1],[6,9,'o',1],[9,17,'l'],[17,20.5,'o'],[20.5,21,'m'],[21,24,'l']];
+const TMRW=[[0,9,'l'],[9,12,'o'],[12,18.5,'l'],[18.5,21.5,'o'],[21.5,24,'l']];
+
+function day(name,date,segs,now,times){return `<div class="sec"><div class="dr"><b>${name}</b><span>${date}</span></div>${bar(segs,now)}${ticks}<div class="times">${times}</div></div>`}
+const tmPast=t=>`<span class="tm past">${t}</span>`,tm=t=>`<span class="tm">${t}</span>`,tmM=t=>`<span class="tm mb">${t} можливе</span>`;
+
+function flyout(o){
+ const hero=`<div class="hero ${o.hc||''}"><div class="k">Зараз<span>черга ${o.q||'3.1'}</span></div><div class="big">${o.big}</div><div class="s">${o.sub}</div></div>`;
+ const today=day('Сьогодні','чт, 24 грудня',o.today||TODAY,o.now,o.ttimes||(tmPast('06:00–09:00')+tm('17:00–20:30')+tmM('20:30–21:00')));
+ const tmrw=o.tmrw===false?`<div class="sec"><div class="dr" style="margin:0"><b>Завтра</b><span>пт, 25 грудня</span></div><div class="none" style="margin-top:6px">Графік ще не опубліковано</div></div>`:day('Завтра','пт, 25 грудня',TMRW,null,tm('09:00–12:00')+tm('18:30–21:30'));
+ const alert=`<div class="srow">${ic('bell',18,'color:var(--onv)')}<div class="t"><b>Сповіщати</b><s>За 15 хв до відключення</s></div><div class="tgl"></div></div>`;
+ const foot=o.off?`<div class="foot"><span class="wd"></span><span><b style="color:var(--on)">Офлайн</b> · дані за ${o.off}. Планові графіки АТ «Запоріжжяобленерго».</span></div>`
+   :`<div class="foot">Оновлено о ${o.upd||'12:41'}. Планові графіки АТ «Запоріжжяобленерго», без аварійних відключень.</div>`;
+ return `<div class="fly ${o.dk?'dk':''}" style="${o.st||''}">
+  <div class="fh"><div class="wm">${ic('boltf',17)}Світлограф</div><div class="combo">${ic('pin',15,'color:var(--onv)')}${o.addr||'Дім'}${ic(o.ddOpen?'up':'down',16,'color:var(--onv)')}</div><div class="ibtn">${ic('set',18)}</div></div>
+  <div class="fb">${hero}${today}${tmrw}${alert}${foot}</div>
+  ${o.dd||''}
+ </div>`;
+}
+const ddList=`<div class="dd"><div class="ai sel"><div class="lead">${ic('bolt',17)}</div><div class="t"><b>Дім</b><s>Соборна, 120 · черга 3.1</s></div><span class="ok">${ic('check',17)}</span></div>
+<div class="ai"><div class="lead no">${ic('nobolt',17)}</div><div class="t"><b>Батьки</b><s>Металургів, 8 · черга 5.2</s></div></div>
+<div class="ai"><div class="lead">${ic('bolt',17)}</div><div class="t"><b>Робота</b><s>Перемоги, 64 · черга 2.2</s></div></div>
+<div class="sepl"></div><div class="addi">${ic('plus',17)}Додати адресу</div><div class="addi" style="color:var(--onv);font-weight:500">${ic('set',17)}Керувати адресами…</div></div>`;
+
+function tglyph(kind,dark){
+ const c=dark?'#eee':'#2a201a';
+ if(kind==='on')return `<span class="tg" style="color:${dark?'#FFD27A':'#D98A2B'}">${ic('boltf',20)}</span>`;
+ if(kind==='off')return `<span class="tg" style="color:${c}">${ic('nobolt',20)}</span>`;
+ if(kind==='maybe')return `<span class="tg" style="color:${dark?'#FFD27A':'#D98A2B'}">${ic('boltf',20)}<span class="dot" style="background:${dark?'#FFD27A':'#E0A21A'};box-shadow:0 0 0 2px ${dark?'#1d1a1c':'#f6efe9'}"></span></span>`;
+ return `<span class="tg" style="color:${c};opacity:.6">${ic('bolt',20)}<span class="dot" style="background:#9a8c84;box-shadow:0 0 0 2px ${dark?'#1d1a1c':'#f6efe9'}"></span></span>`;
+}
+function taskbar(kind,dark,act){
+ const cols=['#7a9cc6','#e0a050','#6aa86a','#c56a8a','#8a7ac6'];
+ return `<div class="tb"><div class="mid">${cols.map(c=>`<u style="--c:${c}"></u>`).join('')}</div>
+ <div class="tray"><div class="ti">${ic('chev',16)}</div><div class="ti me ${act?'act':''}">${tglyph(kind,dark)}</div><div class="sys">${ic('wifi',17)}${ic('vol',17)}${ic('bat',19)}</div><div class="clk">12:46<br>24.12.2026</div></div></div>`;
+}
+
+let H='';
+// Row 1
+H+=`<div class="row"><div><div class="tag cap">1 · Панель із трею<i>Click the bolt in the tray and the panel opens above it, like Windows' own quick settings. The tray icon is the widget: it always shows the power state for the chosen address. Closes on click outside or Esc.</i></div>
+<div class="desk"><div class="hills"></div>${flyout({now:12.77,big:'Світло є',sub:'до 17:00 · ще 4 год 14 хв'})}${taskbar('on',false,true)}</div></div>
+<div><div class="tag cap">2 · Сповіщення<i>A normal Windows notification 15 minutes before an outage (the lead time is set in the settings). Clicking it opens the panel. The tray icon here shows "no power" for the chosen address.</i></div>
+<div class="desk dkd"><div class="hills"></div><div class="toast"><div class="tth"><span class="ap">${ic('boltf',11)}</span>Світлограф<span class="x">${ic('x',14)}</span></div><b>Дім: о 17:00 вимкнуть світло</b><p>Відключення 17:00–20:30, черга 3.1. Ще 15 хв, щоб зарядити все потрібне.</p><div class="bt"><div>Відкрити графік</div><div>Закрити</div></div></div>${taskbar('off',true,false)}</div></div></div>`;
+
+// Row 2: flyout states
+H+=`<div class="row">
+<div><div class="tag cap">3 · Світла немає, темна тема<i>Follows Windows dark mode (or a dark theme).</i></div><div class="pan pd">${flyout({dk:1,hc:'nf',now:18.27,big:'Світла немає',sub:'увімкнуть о 20:30 · ще 2 год 14 хв',upd:'18:15'})}</div></div>
+<div><div class="tag cap">4 · Можливе відключення<i>Yellow only means "possible" or "offline". Tomorrow not published yet.</i></div><div class="pan">${flyout({hc:'nm',now:20.77,big:'Може не бути',sub:'до 21:00 · ще 14 хв',tmrw:false,upd:'20:41',ttimes:tmPast('06:00–09:00')+tmPast('17:00–20:30')+tmM('20:30–21:00')})}</div></div>
+<div><div class="tag cap">5 · Адреси<i>The address button opens the list. The tray follows the chosen address. The circle shows that address's power right now.</i></div><div class="pan">${flyout({now:12.77,big:'Світло є',sub:'до 17:00 · ще 4 год 14 хв',ddOpen:1,dd:ddList})}</div></div>
+<div><div class="tag cap">6 · Офлайн<i>No internet or zoe.com.ua not answering: the saved schedule stays, with its time.</i></div><div class="pan pd">${flyout({dk:1,now:12.77,big:'Світло є',sub:'до 17:00 · ще 4 год 14 хв',off:'09:15'})}</div></div>
+</div>`;
+
+// Row 3: tray states + settings window + dialog
+const trayStates=(dark)=>`<div class="${dark?'trayd':''}"><div class="ts">
+<div class="chip">${tglyph('on',dark)}</div><div class="lbl">Світло є<s>filled bolt</s></div>
+<div class="chip">${tglyph('off',dark)}</div><div class="lbl">Світла немає<s>crossed bolt</s></div>
+<div class="chip">${tglyph('maybe',dark)}</div><div class="lbl">Можливе відключення<s>yellow dot</s></div>
+<div class="chip">${tglyph('off2',dark)}</div><div class="lbl">Офлайн<s>faded, grey dot</s></div>
+</div></div>`;
+H+=`<div class="row">
+<div style="width:420px"><div class="tag cap">7 · Значок у треї<i>Four states, light and dark taskbar. Hover shows a tooltip; it updates every minute.</i></div>
+<div class="pan" style="display:flex;flex-direction:column;gap:18px">${trayStates(false)}<div class="tip" style="align-self:flex-start">Дім · Світло є до 17:00<br>ще 4 год 14 хв</div></div>
+<div class="pan pd trayd" style="display:flex;flex-direction:column;gap:18px;margin-top:20px">${trayStates(true)}<div class="tip" style="align-self:flex-start">Батьки · Світла немає<br>увімкнуть о 20:30, ще 2 год 14 хв</div></div>
+</div>`;
+
+const th=(n,c,s='',sel)=>`<div class="th ${sel?'sel':''}"><div class="mw" style="background:${c[0]};color:${c[1]}"><b>Світло є</b><div class="mb"><u style="flex:5;background:${c[2]}"></u><u style="flex:2;background:${c[3]}"></u><u style="flex:4;background:${c[2]}"></u></div></div><div class="n">${n} <s>${s}</s></div></div>`;
+const settings=(dialog)=>`<div class="win"><div class="ttl">${ic('boltf',15)}Світлограф · Налаштування<div class="wc"><span>—</span><span>▢</span><span>${ic('x',14)}</span></div></div>
+<div class="wbody"><div class="main"><h2>Налаштування</h2><h3 style="margin-top:0">Адреси</h3>
+<div class="card first"><div class="lead">${ic('bolt',18)}</div><div class="t"><b>Дім</b><s>Соборна, 120 · черга 3.1 · у треї</s></div><div class="btn sub">${ic('pen',16)}Змінити</div><div class="btn sub">${ic('x',16)}</div></div>
+<div class="card mid"><div class="lead no">${ic('nobolt',18)}</div><div class="t"><b>Батьки</b><s>Металургів, 8 · черга 5.2</s></div><div class="btn sub">${ic('pen',16)}Змінити</div><div class="btn sub">${ic('x',16)}</div></div>
+<div class="card last"><div class="lead">${ic('bolt',18)}</div><div class="t"><b>Робота</b><s>Перемоги, 64 · черга 2.2</s></div><div class="btn sub">${ic('pen',16)}Змінити</div><div class="btn sub">${ic('x',16)}</div></div>
+<div style="margin-top:10px"><div class="btn acc" style="display:inline-flex">${ic('plus',16)}Додати адресу</div></div>
+<h3>Сповіщення</h3>
+<div class="card first"><span class="ic">${ic('bell',20)}</span><div class="t"><b>Сповіщати про відключення</b><s>Для всіх збережених адрес</s></div><div class="tgl"></div></div>
+<div class="card last"><span class="ic"></span><div class="t"><b>Наскільки раніше</b></div><div class="btn">За 15 хв ${ic('down',15,'color:var(--onv)')}</div></div>
+<h3>Тема</h3>
+<div class="themes">${th('Тепла пастель',['#FBEDE1','#3A2A20','#F4A06B','#F9D2D2'],'',1)}${th('Тепла пастель',['#2A211C','#F3E6DC','#FFB98C','#6E2A2E'],'темна')}${th('Рожева',['#FCE4EC','#3a2030','#F48FB1','#F3C1D3'])}${th('Синьо-жовта',['#E3EEFF','#0B2A55','#FFD400','#9DB8E8'])}${th('Неон 2077',['#0d0f12','#E6FFF4','#39FF9F','#FF3DCB'])}${th('Як у Windows',['#F3F3F3','#1b1b1b','#E9A35E','#d9d9d9'],'світла/темна')}</div>
+<h3>Запуск і оновлення</h3>
+<div class="card first"><span class="ic">${ic('pwr',20)}</span><div class="t"><b>Запускати разом із Windows</b><s>Значок з'являється в треї після входу</s></div><div class="tgl"></div></div>
+<div class="card last"><span class="ic">${ic('upd',20)}</span><div class="t"><b>Версія 1.0.0</b><s>Оновлення завантажуються з svitlograph.zgv2.dev</s></div><div class="btn">Перевірити</div></div>
+</div></div>${dialog?`<div class="scrim"></div>${dialog}`:''}</div>`;
+const dlg=`<div class="dlg"><div class="in"><h4>Нова адреса</h4><div class="seg"><div class="on">За адресою</div><div>За чергою</div></div>
+<div class="fl">Вулиця</div><div class="inp f">Соборн|</div><div class="sugg"><div class="h"><b>Соборн</b>ий проспект</div><div>вулиця <b>Соборн</b>а</div></div>
+<div class="fl">Будинок</div><div class="inp">120</div><div class="houses"><div class="on">120</div><div>120А</div><div>120Б</div></div>
+<div class="fl">Назва (необов'язково)</div><div class="inp ph">Наприклад, Дім</div>
+<div class="found">${ic('check',16,'color:var(--primary)')}<span>Знайдено: <b>черга 3.1</b></span></div></div>
+<div class="ft"><div class="btn acc">Додати</div><div class="btn">Скасувати</div></div></div>`;
+H+=`<div><div class="tag cap">8 · Налаштування<i>A normal window, opened from the panel's settings button or from the tray menu. Everything that isn't the schedule lives here, so the panel stays short. Closing it leaves the app in the tray.</i></div>${settings('')}</div>
+<div><div class="tag cap">9 · Нова адреса<i>A Windows dialog over the settings window. Same rules as the phones: street, then house, the queue is found automatically; or pick the queue directly.</i></div>${settings(dlg)}</div>
+</div>`;
+
+// Row 4: Widgets board (optional) + tray right-click menu
+const wgs=`<div class="wbd"><div class="hd"><span>Віджети Windows (Win + W)</span><span>optional, see the question</span></div><div class="wgrid">
+<div class="wg"><div class="wt">${ic('boltf',13)}Світлограф · Дім</div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div>${bar(TODAY,12.77)}<span class="badge">3.1</span></div>
+<div class="wg" style="--card:#F9D2D2;--on:#7a1d22;--onv:#7a1d22cc"><div class="wt">${ic('boltf',13)}Світлограф · Батьки</div><div class="big">Світла немає</div><div class="s">увімкнуть о 20:30 · ще 2 год 14 хв</div>${bar([[0,9,'l'],[9,12,'o'],[12,14,'l'],[14,20.5,'o'],[20.5,24,'l']],18.27)}<span class="badge">5.2</span></div>
+<div class="wg m"><div class="wt">${ic('boltf',13)}Світлограф · Дім · черга 3.1</div><div style="display:flex;gap:24px;align-items:flex-end"><div><div class="big">Світло є</div><div class="s">до 17:00 · ще 4 год 14 хв</div></div><div style="flex:1"><div class="dr" style="margin:0 0 6px"><b style="font-size:12px">Сьогодні</b><span>Без світла 17:00–20:30</span></div>${bar(TODAY,12.77)}<div class="dr" style="margin:10px 0 6px"><b style="font-size:12px">Завтра</b><span>09:00–12:00, 18:30–21:30</span></div>${bar(TMRW,null)}</div></div></div>
+</div></div>`;
+const menu=`<div class="fly" style="width:250px;padding:4px"><div class="ai sel" style="font-size:13.5px">${ic('pin',16)}<span>Дім</span><span style="margin-left:auto" class="ok">${ic('check',16)}</span></div><div class="ai" style="font-size:13.5px">${ic('pin',16)}<span>Батьки</span></div><div class="ai" style="font-size:13.5px">${ic('pin',16)}<span>Робота</span></div><div class="sepl"></div><div class="ai" style="font-size:13.5px">${ic('upd',16)}<span>Оновити зараз</span></div><div class="ai" style="font-size:13.5px">${ic('set',16)}<span>Налаштування</span></div><div class="sepl"></div><div class="ai" style="font-size:13.5px">${ic('x',16)}<span>Вийти</span></div></div>`;
+H+=`<div class="row">
+<div><div class="tag cap">10 · Меню правою кнопкою<i>Quick address switch, refresh, settings, quit.</i></div><div class="pan">${menu}</div></div>
+<div><div class="tag cap">11 · Віджети Windows (можливо, пізніше)<i>Windows 11 also has a Widgets board. Widgets there are built from Microsoft's card templates, so they look plainer than this, and the app has to be installed as a signed package (Microsoft Store or a certificate). One widget per address, like on the phones.</i></div>${wgs}</div>
+</div>`;
+document.getElementById('root').innerHTML=H;
+</script></body></html>
