@@ -4,3 +4,7 @@ obj/
 .vs/
 *.pfx
 
+*.cer
+*.msix
+*.appx
+*.msixbundle
