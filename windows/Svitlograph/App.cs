@@ -322,6 +322,18 @@ public sealed class App : Application, IXamlMetadataProvider
             case "hide": app._panel.Hide(); app._menu.Hide(); app._settings?.HideWindow(); break;
             case "quiet": break;
 #if DEBUG
+            case "dump-cards":
+                {
+                    // The Widgets board cards for the selected address, as JSON, for review.
+                    var cdir = Store.PathOf("cards"); Directory.CreateDirectory(cdir);
+                    var sa = D.Selected;
+                    if (sa != null)
+                        foreach (var size in new[] { "small", "medium", "large" })
+                            File.WriteAllText(System.IO.Path.Combine(cdir, size + ".json"), Widgets.Cards.Status(sa, size, Ui.Themes.Current, DataService.Now));
+                    File.WriteAllText(System.IO.Path.Combine(cdir, "customize.json"), Widgets.Cards.Customize(D.Settings.Addresses, sa?.Id, Ui.Themes.Current));
+                    Log.Write("cards dumped");
+                    break;
+                }
             case "debug-crash":
                 // Exercises the restart path with the error WinUI raises when a render fails.
                 app._panel.TestFailure();
