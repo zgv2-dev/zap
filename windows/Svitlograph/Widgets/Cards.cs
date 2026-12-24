@@ -61,7 +61,9 @@ public static class Cards
 
     public static string Title(SavedAddress a) => $"Світлограф · {a.Title}";
 
-    /// The status card for one address at one size.
+    /// The status card for one address. The widget is offered in the small size only: medium and large
+    /// left a third to a half of the card empty. A widget still placed at an old size gets the same card,
+    /// stretched to fill it.
     public static string Status(SavedAddress a, string size, Pal p, DateTimeOffset now)
     {
         var d = DataService.Instance;
@@ -73,8 +75,6 @@ public static class Cards
             Power.Maybe => Pal.Rgb(Pal.Mix(p.Yellow, p.Card, 0.34)),
             _ => p.Card,
         };
-        uint ink = st.Power == Power.Off ? p.OnEc : p.On;
-        bool darkBg = IsDark(bg);
 
         string sub = s is null ? "Графік ще не завантажено"
             : st.Power is null ? "Графік на сьогодні ще не опубліковано" : st.Sub(now);
@@ -83,50 +83,15 @@ public static class Cards
         var header = Columns(
             Column("stretch", Text(Title(a), p, "small", subtle: true, wrap: false, on: bg)),
             Column("auto", Text(a.Queue, p, "small", "bolder", on: bg)));
-        var state = Text(st.Label, p, size == "small" ? "large" : "extraLarge", "bolder", spacing: "small", wrap: false, on: bg);
+        var state = Text(st.Label, p, "large", "bolder", spacing: "small", wrap: false, on: bg);
         var subline = Text(sub, p, "small", spacing: "none", maxLines: 2, on: bg);
-        var today = s?.TodayOf(now);
-        var tomorrow = s?.TomorrowOf(now);
-        int barW = size == "small" ? 260 : 320;
-        var todayBar = Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні", "medium");
-
+        var todayBar = Image(BarImage.DataUri(s?.TodayOf(now), p, now, bg, 260, 12), "Сьогодні", "medium");
         if (size == "small")
             return Wrap(Card(bg, header, state, subline, todayBar), a, size);
-
-        string Times(DaySchedule? day, DateTimeOffset? at) =>
-            day is null ? "Графік ще не опубліковано"
-            : day.OffIntervals().Count == 0 ? "Без відключень"
-            : string.Join(", ", day.OffIntervals().Where(r => at is null || r.ToSlot * 30 > Kyiv.MinuteOfDay(at.Value))
-                .Select(r => r.Power == Power.Maybe ? $"{r.Range} можливе" : r.Range)) is { Length: > 0 } t ? t : "Відключень більше немає";
-
-        var dayRow = (string name, DaySchedule? day, DateTimeOffset? at) => Columns(
-            Column("auto", Text(name, p, "small", "bolder", on: bg)),
-            Column("stretch", new JsonObject
-            {
-                ["type"] = "TextBlock", ["text"] = Times(day, at), ["size"] = "small", ["isSubtle"] = true,
-                ["horizontalAlignment"] = "right", ["wrap"] = false, ["color"] = darkBg ? "light" : "dark",
-            }));
-
-        var tRow = dayRow("Сьогодні", today, now);
-        tRow["spacing"] = "medium";
-        var mRow = dayRow("Завтра", tomorrow, null);
-        mRow["spacing"] = "medium";
-        var tomorrowBar = tomorrow is null ? null : Image(BarImage.DataUri(tomorrow, p, null, bg, barW, 12), "Завтра");
-
-        if (size == "medium")
-            return Wrap(Card(bg, header, state, subline, tRow, Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні"), mRow, tomorrowBar), a, size);
-
-        var foot = Text(d.Offline && d.HasData
-            ? $"Офлайн · дані за {Texts.DataTime(d.Cache.FetchedAt, now)}. {Texts.Source}."
-            : d.HasData ? $"Оновлено о {Kyiv.Hhmm(d.Cache.FetchedAt)}. {Texts.Source}." : Texts.Source,
-            p, "small", subtle: true, spacing: "medium", maxLines: 2, on: bg);
-        var ticks = Columns(
-            Column("stretch", Text("00", p, "small", subtle: true, on: bg)),
-            Column("stretch", new JsonObject { ["type"] = "TextBlock", ["text"] = "12", ["size"] = "small", ["isSubtle"] = true, ["horizontalAlignment"] = "center", ["color"] = darkBg ? "light" : "dark" }),
-            Column("stretch", new JsonObject { ["type"] = "TextBlock", ["text"] = "24", ["size"] = "small", ["isSubtle"] = true, ["horizontalAlignment"] = "right", ["color"] = darkBg ? "light" : "dark" }));
-        ticks["spacing"] = "none";
-        return Wrap(Card(bg, header, state, subline, tRow, Image(BarImage.DataUri(today, p, now, bg, barW, 12), "Сьогодні"), ticks,
-            mRow, tomorrowBar, foot), a, size);
+        // Placed before this version at medium or large, which the board can no longer switch away from.
+        var note = Text("Цей розмір більше не підтримується. Щоб віджет став компактним, видаліть його (⋯ → Remove) і додайте знову.",
+            p, "small", subtle: true, spacing: "extraLarge", on: bg);
+        return Wrap(Card(bg, header, state, subline, todayBar, note), a, size);
     }
 
     static string Wrap(JsonObject card, SavedAddress? a, string? size)

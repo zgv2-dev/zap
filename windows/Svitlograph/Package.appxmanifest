@@ -9,7 +9,7 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap3 uap5 com desktop rescap">
 
-  <Identity Name="dev.zgv2.zap" Publisher="CN=Svitlograph Dev" Version="1.0.0.0" />
+  <Identity Name="dev.zgv2.zap" Publisher="CN=Svitlograph Dev" Version="1.0.1.0" />
 
   <Properties>
     <DisplayName>Світлограф</DisplayName>
@@ -83,8 +83,6 @@
                   <Definition Id="Svitlo" DisplayName="Світлограф" Description="Світло є чи немає за вашою адресою, і графік на сьогодні й завтра." IsCustomizable="true" AllowMultiple="true">
                     <Capabilities>
                       <Capability><Size Name="small" /></Capability>
-                      <Capability><Size Name="medium" /></Capability>
-                      <Capability><Size Name="large" /></Capability>
                     </Capabilities>
                     <ThemeResources>
                       <Icons>
