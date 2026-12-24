@@ -79,7 +79,7 @@ static class WidgetOnly
                 if (empty >= 3) break;
             }
             catch (Exception e) { Log.Write("widget-only: " + e.Message); }
-            var n = DateTime.Now;
+            var n = DateTime.UtcNow;
             Thread.Sleep(TimeSpan.FromSeconds(60 - n.Second) - TimeSpan.FromMilliseconds(n.Millisecond) + TimeSpan.FromMilliseconds(200));
         }
         ComServer.Revoke();
@@ -217,7 +217,7 @@ public sealed class App : Application, IXamlMetadataProvider
 
     void ScheduleMinute()
     {
-        var n = DateTime.Now;
+        var n = DateTime.UtcNow;
         _minute.Interval = TimeSpan.FromSeconds(60 - n.Second) - TimeSpan.FromMilliseconds(n.Millisecond) + TimeSpan.FromMilliseconds(150);
         _minute.Start();
     }

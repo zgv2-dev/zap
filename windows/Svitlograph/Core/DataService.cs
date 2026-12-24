@@ -29,7 +29,8 @@ public sealed class DataService
         _cacheStamp = Store.Stamp(Store.ScheduleFile);
     }
 
-    public static DateTimeOffset Now => DateTimeOffset.Now;
+    /// The current instant, from the system UTC clock; every Kyiv time is derived from it (never from the PC's zone).
+    public static DateTimeOffset Now => DateTimeOffset.UtcNow;
 
     public Schedule? ScheduleFor(SavedAddress? a)
     {
