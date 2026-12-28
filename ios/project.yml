@@ -11,8 +11,8 @@ settings:
   base:
     # ---- edit these ---------------------------------------------------------
     DEVELOPMENT_TEAM: 76L899J47L  # Team ID (developer.apple.com → Membership)
-    APP_BUNDLE_ID: dev.zgv2.zap             # must be unique on the App Store; the widget gets .widget appended
-    APP_GROUP: group.dev.zgv2.zap           # shared by the app and the widget (address + черга only)
+    APP_BUNDLE_ID: dev.zgv2.svitlograph             # must be unique on the App Store; the widget gets .widget appended
+    APP_GROUP: group.dev.zgv2.svitlograph           # shared by the app and the widget (address + черга only)
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "3"            # bump for every TestFlight upload
     # -------------------------------------------------------------------------
