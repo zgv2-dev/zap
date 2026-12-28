@@ -4,7 +4,7 @@ const $ = (id: string) => document.getElementById(id)!;
 
 // ---- Android download ---------------------------------------------------------------------
 
-fetch('/api/android/latest.json', { cache: 'no-store' })
+fetch('/api/android/svitlograph.json', { cache: 'no-store' })
   .then((r) => r.json())
   .then(({ versionName, apk }: { versionName: string; apk: string }) => {
     ($('android') as HTMLAnchorElement).href = `/api/android/${encodeURIComponent(apk)}`;
