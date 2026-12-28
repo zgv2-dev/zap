@@ -10,7 +10,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.zgv2.zap"
+        applicationId = "dev.zgv2.svitlograph"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

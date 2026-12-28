@@ -17,7 +17,7 @@ enum WidgetBackground: String, CaseIterable, Identifiable, Sendable {
 /// The schedule itself is never stored; it is fetched fresh every time.
 enum AppSettings {
     /// Comes from the `AppGroup` Info.plist key, which project.yml fills from the APP_GROUP build setting.
-    static let groupID: String = (Bundle.main.object(forInfoDictionaryKey: "AppGroup") as? String) ?? "group.dev.zgv2.zap"
+    static let groupID: String = (Bundle.main.object(forInfoDictionaryKey: "AppGroup") as? String) ?? "group.dev.zgv2.svitlograph"
 
     private static var defaults: UserDefaults { UserDefaults(suiteName: groupID) ?? .standard }
 
