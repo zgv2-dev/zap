@@ -41,6 +41,19 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/api/android/zeus.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "buildCommand": "npm run build"

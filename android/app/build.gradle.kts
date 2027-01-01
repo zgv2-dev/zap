@@ -10,7 +10,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.zgv2.svitlograph"
+        applicationId = "dev.zgv2.zeus"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

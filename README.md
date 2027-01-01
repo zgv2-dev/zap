@@ -24,7 +24,7 @@ The only functions serve Android self-updates:
 
 | Path | |
 | --- | --- |
-| `/api/android/latest.json`, `/api/android/svitlograph-X.Y.Z.apk` | Proxied to the R2 bucket |
+| `/api/android/zeus.json` (app ID `dev.zgv2.zeus`), `/api/android/svitlograph-X.Y.Z.apk` | Proxied to the R2 bucket |
 | `/download/android` | Redirects to the newest APK |
 
 ## Android (`android/`)

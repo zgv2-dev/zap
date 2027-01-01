@@ -27,7 +27,7 @@ Requirements: Xcode 15 or newer (iOS 17 SDK), and an Apple Developer Program mem
 brew install xcodegen
 cd svitlo-ios
 # 1. In project.yml, set DEVELOPMENT_TEAM to your Team ID (developer.apple.com → Account → Membership).
-#    Change APP_BUNDLE_ID / APP_GROUP if dev.zgv2.svitlograph is already taken.
+#    Change APP_BUNDLE_ID / APP_GROUP if dev.zgv2.zeus is already taken.
 # 2. Generate and open the project:
 xcodegen generate
 open Svitlo.xcodeproj
@@ -37,11 +37,11 @@ Pick the **Svitlo** scheme and your iPhone, then press Run. Regenerate with `xco
 
 ## Signing
 
-Signing is automatic. On the first build Xcode registers both bundle IDs (`dev.zgv2.svitlograph` and `dev.zgv2.svitlograph.widget`) and the App Group `group.dev.zgv2.svitlograph`. If Xcode reports an App Group error, open the target → Signing & Capabilities → App Groups and tick the group (or press the refresh button) for both targets. Then build again.
+Signing is automatic. On the first build Xcode registers both bundle IDs (`dev.zgv2.zeus` and `dev.zgv2.zeus.widget`) and the App Group `group.dev.zgv2.zeus`. If Xcode reports an App Group error, open the target → Signing & Capabilities → App Groups and tick the group (or press the refresh button) for both targets. Then build again.
 
 ## TestFlight
 
-1. In [App Store Connect](https://appstoreconnect.apple.com) → Apps → **+** → New App: platform iOS, name "Світлограф" (or any free name), primary language Ukrainian, bundle ID `dev.zgv2.svitlograph`, any SKU.
+1. In [App Store Connect](https://appstoreconnect.apple.com) → Apps → **+** → New App: platform iOS, name "Світлограф" (or any free name), primary language Ukrainian, bundle ID `dev.zgv2.zeus`, any SKU.
 2. Archive and upload, either way:
    - **Xcode:** select "Any iOS Device (arm64)", then Product → Archive → Distribute App → App Store Connect → Upload.
    - **Command line:** put your Team ID in `ExportOptions.plist`, then:

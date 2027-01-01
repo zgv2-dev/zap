@@ -15,6 +15,7 @@
         <package android:name="ua.zp.svitlo.widget" />
         <package android:name="com.zgv2.zap" />
         <package android:name="dev.zgv2.zap" />
+        <package android:name="dev.zgv2.svitlograph" />
     </queries>
 
     <application

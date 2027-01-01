@@ -13,10 +13,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /**
- * Earlier app IDs: ua.zp.svitlo.widget (up to 2.11), com.zgv2.zap (a short-lived 3.0 build) and dev.zgv2.zap (3.0 to 1.1.13).
+ * Earlier app IDs: ua.zp.svitlo.widget (up to 2.11), com.zgv2.zap (a short-lived 3.0 build), dev.zgv2.zap (3.0 to 1.1.14) and dev.zgv2.svitlograph (1.2.x).
  * Android treats the new ID as a separate app, so an old copy stays installed.
  */
-private val OLD_PACKAGES = listOf("ua.zp.svitlo.widget", "com.zgv2.zap", "dev.zgv2.zap")
+private val OLD_PACKAGES = listOf("ua.zp.svitlo.widget", "com.zgv2.zap", "dev.zgv2.zap", "dev.zgv2.svitlograph")
 
 private fun installedOldApp(ctx: Context) =
     OLD_PACKAGES.firstOrNull { runCatching { ctx.packageManager.getPackageInfo(it, 0) }.isSuccess }
